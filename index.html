@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Innovación Cristal C.A. — Catálogo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 min-h-screen">
+  <!-- Encabezado -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-xl font-bold tracking-tight">Innovación Cristal C.A.</h1>
+        <p class="text-xs text-stone-500">Valencia · Precios al detal (+10% sobre mayor USD)</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button data-marca="TODAS" class="filtro-btn px-3 py-1.5 rounded-full text-sm font-medium bg-stone-900 text-white">
+          Todas
+        </button>
+        <button data-marca="Max Glow" class="filtro-btn px-3 py-1.5 rounded-full text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200">
+          Max Glow
+        </button>
+        <button data-marca="Dolce Bella" class="filtro-btn px-3 py-1.5 rounded-full text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200">
+          Dolce Bella
+        </button>
+        <button id="btnAbrirCarrito" class="ml-2 px-4 py-1.5 rounded-full text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700">
+          Carrito (<span id="contadorCarrito">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Catálogo -->
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <div id="gridProductos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </main>
+
+  <!-- Modal / Panel de carrito -->
+  <aside id="panelCarrito" class="fixed inset-0 z-40 hidden bg-black/40 justify-end">
+    <div class="w-full max-w-md bg-white h-full p-6 flex flex-col justify-between shadow-xl">
+      <div>
+        <div class="flex items-center justify-between border-b pb-3">
+          <h2 class="text-lg font-bold">Tu pedido</h2>
+          <button id="btnCerrarCarrito" class="text-sm text-stone-500 hover:text-stone-900">Cerrar</button>
+        </div>
+        <div id="listaCarrito" class="mt-4 space-y-3 max-h-[65vh] overflow-y-auto"></div>
+      </div>
+
+      <div class="border-t pt-4 space-y-3">
+        <div class="flex justify-between text-base font-bold">
+          <span>Total USD</span>
+          <span id="totalCarrito">$0.00</span>
+        </div>
+        <button id="btnEnviarWhatsApp" class="w-full py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 disabled:opacity-40">
+          Finalizar pedido por WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // Cambia este número al WhatsApp de ventas de Innovación Cristal C.A. (formato internacional sin +)
+    const WHATSAPP_NUMERO = "584120000000";
+    const MARGEN_PORCENTAJE = 0.10;
+
+    const CARPETAS_MARCA = {
+      "Max Glow": "MAX-GLOW-PDF",
+      "Dolce Bella": "Copy-of-DOLCE-BELLA-PDF"
+    };
+
+    // Completa o ajusta los nombres de archivo según las imágenes que subas en cada carpeta
+    const PRODUCTOS = [
+      {
+        id: "mg-01",
+        marca: "Max Glow",
+        nombre: "Foundation Natural Matte Finish",
+        precioMayorUsd: 4.70,
+        tonos: ["01 Fair", "02 Swan", "03 Light Beige", "04 Honey", "05 Shell Ivory", "06 Sand", "07 Deep"],
+        imagen: "mg-01.jpg"
+      },
+      {
+        id: "mg-02",
+        marca: "Max Glow",
+        nombre: "Stay It! Eyebrow Gel",
+        precioMayorUsd: 2.22,
+        tonos: ["Único"],
+        imagen: "mg-02.jpg"
+      },
+      {
+        id: "mg-03",
+        marca: "Max Glow",
+        nombre: "Brow Lamination Gel",
+        precioMayorUsd: 2.48,
+        tonos: ["Único"],
+        imagen: "mg-03.jpg"
+      },
+      {
+        id: "mg-04",
+        marca: "Max Glow",
+        nombre: "About Fixing Matte Spray",
+        precioMayorUsd: 4.62,
+        tonos: ["80ml"],
+        imagen: "mg-04.jpg"
+      },
+      {
+        id: "db-01",
+        marca: "Dolce Bella",
+        nombre: "Producto Dolce Bella 01",
+        precioMayorUsd: 3.50,
+        tonos: ["Tono 01", "Tono 02"],
+        imagen: "db-01.jpg"
+      }
+    ];
+
+    const estado = {
+      filtroMarca: "TODAS",
+      seleccionTono: {},
+      carrito: []
+    };
+
+    function calcularPrecioFinal(precioMayorUsd) {
+      return Number((precioMayorUsd * (1 + MARGEN_PORCENTAJE)).toFixed(2));
+    }
+
+    function obtenerRutaImagen(producto) {
+      const carpeta = CARPETAS_MARCA[producto.marca] || "";
+      return carpeta ? `${carpeta}/${producto.imagen}` : producto.imagen;
+    }
+
+    function renderCatalogo() {
+      const contenedor = document.getElementById("gridProductos");
+      const visibles = PRODUCTOS.filter(
+        (p) => estado.filtroMarca === "TODAS" || p.marca === estado.filtroMarca
+      );
+
+      contenedor.innerHTML = visibles.map((p) => {
+        const tonoActivo = estado.seleccionTono[p.id] || p.tonos[0];
+        estado.seleccionTono[p.id] = tonoActivo;
+        const precioFinal = calcularPrecioFinal(p.precioMayorUsd).toFixed(2);
+        const rutaImg = obtenerRutaImagen(p);
+
+        return `
+          <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="aspect-square bg-stone-100 flex items-center justify-center overflow-hidden">
+                <img
+                  src="${rutaImg}"
+                  alt="${p.nombre}"
+                  class="w-full h-full object-cover"
+                  onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'text-xs text-stone-400 px-3 text-center', textContent: 'Sin imagen: ${rutaImg}' }))"
+                />
+              </div>
+              <div class="p-4">
+                <span class="inline-block text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-medium">
+                  ${p.marca}
+                </span>
+                <h2 class="mt-2 font-semibold text-base leading-snug">${p.nombre}</h2>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  ${p.tonos.map((tono) => `
+                    <button
+                      type="button"
+                      onclick="seleccionarTono('${p.id}', '${tono}')"
+                      class="text-xs px-2.5 py-1 rounded-md border ${
+                        tono === tonoActivo
+                          ? "bg-stone-900 text-white border-stone-900"
+                          : "bg-white text-stone-700 border-stone-300 hover:bg-stone-100"
+                      }"
+                    >
+                      ${tono}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 pt-2 flex items-center justify-between border-t border-stone-100">
+              <span class="font-bold text-base">$${precioFinal}</span>
+              <button
+                type="button"
+                onclick="agregarAlCarrito('${p.id}')"
+                class="px-3.5 py-1.5 rounded-lg bg-stone-900 text-white text-sm font-medium hover:bg-stone-700"
+              >
+                Agregar
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function seleccionarTono(id, tono) {
+      estado.seleccionTono[id] = tono;
+      renderCatalogo();
+    }
+
+    function agregarAlCarrito(id) {
+      const producto = PRODUCTOS.find((p) => p.id === id);
+      if (!producto) return;
+      const tono = estado.seleccionTono[id] || producto.tonos[0];
+      const precioUnitario = calcularPrecioFinal(producto.precioMayorUsd);
+
+      const existente = estado.carrito.find((item) => item.id === id && item.tono === tono);
+      if (existente) {
+        existente.cantidad += 1;
+      } else {
+        estado.carrito.push({
+          id,
+          marca: producto.marca,
+          nombre: producto.nombre,
+          tono,
+          precioUnitario,
+          cantidad: 1
+        });
+      }
+      renderCarrito();
+    }
+
+    function cambiarCantidad(index, delta) {
+      const item = estado.carrito[index];
+      if (!item) return;
+      item.cantidad += delta;
+      if (item.cantidad <= 0) {
+        estado.carrito.splice(index, 1);
+      }
+      renderCarrito();
+    }
+
+    function renderCarrito() {
+      const contador = document.getElementById("contadorCarrito");
+      const lista = document.getElementById("listaCarrito");
+      const totalEl = document.getElementById("totalCarrito");
+      const btnWhatsApp = document.getElementById("btnEnviarWhatsApp");
+
+      const totalUnidades = estado.carrito.reduce((acc, item) => acc + item.cantidad, 0);
+      const totalUsd = estado.carrito.reduce((acc, item) => acc + item.precioUnitario * item.cantidad, 0);
+
+      contador.textContent = totalUnidades;
+      totalEl.textContent = `$${totalUsd.toFixed(2)}`;
+      btnWhatsApp.disabled = estado.carrito.length === 0;
+
+      if (estado.carrito.length === 0) {
+        lista.innerHTML = `<p class="text-sm text-stone-500">Tu carrito está vacío.</p>`;
+        return;
+      }
+
+      lista.innerHTML = estado.carrito.map((item, idx) => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-stone-200">
+          <div>
+            <p class="text-sm font-semibold">${item.nombre}</p>
+            <p class="text-xs text-stone-500">${item.marca} · ${item.tono} · $${item.precioUnitario.toFixed(2)} c/u</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="cambiarCantidad(${idx}, -1)" class="w-7 h-7 rounded border">-</button>
+            <span class="text-sm font-medium">${item.cantidad}</span>
+            <button onclick="cambiarCantidad(${idx}, 1)" class="w-7 h-7 rounded border">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".filtro-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        estado.filtroMarca = btn.dataset.marca;
+        document.querySelectorAll(".filtro-btn").forEach((b) => {
+          const activo = b.dataset.marca === estado.filtroMarca;
+          b.className = `filtro-btn px-3 py-1.5 rounded-full text-sm font-medium ${
+            activo ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+          }`;
+        });
+        renderCatalogo();
+      });
+    });
+
+    const panelCarrito = document.getElementById("panelCarrito");
+    document.getElementById("btnAbrirCarrito").addEventListener("click", () => {
+      panelCarrito.classList.remove("hidden");
+      panelCarrito.classList.add("flex");
+    });
+    document.getElementById("btnCerrarCarrito").addEventListener("click", () => {
+      panelCarrito.classList.add("hidden");
+      panelCarrito.classList.remove("flex");
+    });
+
+    document.getElementById("btnEnviarWhatsApp").addEventListener("click", () => {
+      if (estado.carrito.length === 0) return;
+      const lineas = estado.carrito.map(
+        (item) => `- ${item.cantidad}x ${item.nombre} (${item.marca}, ${item.tono}) = $${(item.precioUnitario * item.cantidad).toFixed(2)}`
+      );
+      const total = estado.carrito.reduce((acc, item) => acc + item.precioUnitario * item.cantidad, 0).toFixed(2);
+      const mensaje = encodeURIComponent(
+        `Hola Innovación Cristal C.A., quiero hacer este pedido:\n${lineas.join("\n")}\nTotal USD: $${total}`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${mensaje}`, "_blank");
+    });
+
+    renderCatalogo();
+    renderCarrito();
+  </script>
+</body>
+</html>
