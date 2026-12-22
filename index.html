@@ -1,14 +1,33 @@
-<!DOCTYPE html>
++<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Innovación Cristal C.A. · Maquillaje en Venezuela</title>
+  <title>Innovación Cristal C.A. · Boutique de Maquillaje</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #FDFBF7; color: #1C1C1C; }
+    :root {
+      --espresso: #231917;
+      --rose-gold: #B76E79;
+      --rose-soft: #F9EEF0;
+      --cream: #FDF8F5;
+      --sand: #EEDFD7;
+      --whatsapp: #25D366;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cream);
+      color: var(--espresso);
+      padding-bottom: 84px; /* Espacio para la barra fija inferior de WhatsApp */
+    }
     .serif { font-family: 'Playfair Display', serif; }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(183, 110, 121, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(212, 163, 115, 0.18), transparent 45%),
+        linear-gradient(180deg, #FFF9F6 0%, #F7EAE4 100%);
+    }
     .cart-drawer { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
     .cart-drawer.open { transform: translateX(0); }
     .cart-drawer.closed { transform: translateX(100%); }
@@ -17,20 +36,29 @@
     .overlay.visible { opacity: 1; pointer-events: auto; }
     .acordeon-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
     .acordeon-content.open { max-height: 500px; }
-    .tono-btn { transition: all 0.2s ease; }
-    .tono-btn.active { border-color: #1C1C1C; background-color: #1C1C1C; color: #fff; }
-    .producto-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-    .producto-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
-    .badge { background-color: #D4A373; color: #fff; }
+    .tono-btn { transition: all 0.2s ease; cursor: pointer; }
+    .tono-btn.active { border-color: var(--espresso); background-color: var(--espresso); color: #fff; }
+    .producto-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .producto-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(35, 25, 23, 0.09);
+      border-color: #D8B4BA;
+    }
+    .badge { background-color: var(--rose-gold); color: #fff; }
+    .badge-stock { background-color: #FFF3E6; color: #9A5B13; border: 1px solid #E8C9A4; }
     .badge-agotado { background-color: #DC2626; color: #fff; }
-    .btn-primary { background-color: #1C1C1C; color: #fff; transition: background 0.2s; }
-    .btn-primary:hover { background-color: #333; }
-    .btn-whatsapp { background-color: #25D366; color: #fff; transition: background 0.2s; }
+    .btn-primary { background-color: var(--espresso); color: #fff; transition: all 0.2s; cursor: pointer; }
+    .btn-primary:hover { background-color: #3D2B27; }
+    .btn-rose { background-color: var(--rose-gold); color: #fff; transition: all 0.2s; cursor: pointer; }
+    .btn-rose:hover { background-color: #9E5A65; }
+    .btn-whatsapp { background-color: var(--whatsapp); color: #fff; transition: all 0.2s; cursor: pointer; }
     .btn-whatsapp:hover { background-color: #1ebe5a; }
     .scrollbar-hide::-webkit-scrollbar { display: none; }
     .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
     .brand-name { font-size: 1.25rem; line-height: 1.2; }
-    @media (min-width: 640px) { .brand-name { font-size: 1.5rem; } }
+    @media (min-width: 640px) { .brand-name { font-size: 1.55rem; } }
     .agotado-img { filter: grayscale(0.7); opacity: 0.75; }
     .foto-sin-zoom {
       width: 100%;
@@ -40,40 +68,51 @@
       padding: 12px;
       background-color: #FFFFFF;
     }
+    .chip-cat {
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
   </style>
 </head>
 <body class="antialiased">
 
   <!-- HEADER -->
-  <header class="sticky top-0 z-40 bg-[#FDFBF7]/95 backdrop-blur border-b border-[#EDE8DF]">
+  <header class="sticky top-0 z-40 bg-[#FFF9F6]/95 backdrop-blur-md border-b border-[#EEDFD7]">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <span class="serif brand-name font-semibold tracking-wide">Innovación Cristal C.A.</span>
-        <span class="text-[10px] uppercase tracking-widest text-[#D4A373] hidden sm:inline">beauty</span>
+        <span class="serif brand-name font-bold tracking-wide text-[#231917]">Innovación Cristal C.A.</span>
+        <span class="text-[10px] uppercase tracking-[0.22em] text-[#B76E79] font-semibold hidden sm:inline">boutique</span>
       </div>
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <button type="button" data-marca="TODAS" class="filtro-marca text-xs px-3 py-1.5 rounded-full bg-[#1C1C1C] text-white">Todas</button>
-        <button type="button" data-marca="Max Glow" class="filtro-marca text-xs px-3 py-1.5 rounded-full bg-[#F7F2EA] text-neutral-700 hover:bg-[#EDE8DF]">Max Glow</button>
-        <button type="button" data-marca="Dolce Bella" class="filtro-marca text-xs px-3 py-1.5 rounded-full bg-[#F7F2EA] text-neutral-700 hover:bg-[#EDE8DF]">Dolce Bella</button>
-        <button id="cartBtn" type="button" class="relative p-2 rounded-full hover:bg-[#EDE8DF] transition ml-1" aria-label="Abrir carrito">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <button type="button" data-marca="TODAS" class="filtro-marca text-xs px-3.5 py-1.5 rounded-full bg-[#231917] text-white cursor-pointer">Todas</button>
+        <button type="button" data-marca="Max Glow" class="filtro-marca text-xs px-3.5 py-1.5 rounded-full bg-[#F9EEF0] text-[#231917] hover:bg-[#EEDFD7] cursor-pointer">Max Glow</button>
+        <button type="button" data-marca="Dolce Bella" class="filtro-marca text-xs px-3.5 py-1.5 rounded-full bg-[#F9EEF0] text-[#231917] hover:bg-[#EEDFD7] cursor-pointer">Dolce Bella</button>
+        <button id="cartBtn" type="button" class="relative p-2 rounded-full hover:bg-[#EEDFD7] transition ml-1 cursor-pointer" aria-label="Abrir carrito">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#231917]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
           </svg>
-          <span id="cartCount" class="absolute -top-1 -right-1 bg-[#D4A373] text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
+          <span id="cartCount" class="absolute -top-1 -right-1 bg-[#B76E79] text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- HERO -->
-  <section class="relative bg-gradient-to-b from-[#FDFBF7] to-[#F7F2EA] py-12 md:py-16 px-4">
-    <div class="max-w-6xl mx-auto text-center">
-      <p class="text-[11px] uppercase tracking-[0.25em] text-[#D4A373] mb-3">Catálogo Max Glow &amp; Dolce Bella · Venezuela</p>
-      <h1 class="serif text-4xl md:text-6xl font-semibold leading-tight mb-4">Tu glow,<br><span class="text-[#D4A373]">a tu manera.</span></h1>
-      <p class="text-sm md:text-base text-neutral-600 max-w-md mx-auto mb-6">Productos seleccionados, tonos que enamoran y delivery el mismo día en Valencia y Naguanagua. Envíos a toda Venezuela.</p>
+  <section class="hero-bg relative py-14 md:py-20 px-4 border-b border-[#EEDFD7]/70">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block text-[11px] uppercase tracking-[0.22em] text-[#B76E79] font-semibold bg-white/80 border border-[#EEDFD7] px-4 py-1.5 rounded-full mb-4">
+        Max Glow &amp; Dolce Bella · Venezuela
+      </span>
+      <h1 class="serif text-4xl md:text-6xl font-bold leading-tight mb-4 text-[#231917]">
+        Tu glow, <span class="italic font-medium text-[#B76E79]">a tu manera.</span>
+      </h1>
+      <p class="text-sm md:text-base text-[#5C4944] max-w-md mx-auto mb-7">
+        Maquillaje seleccionado, tonos que enamoran y delivery el mismo día en Valencia y Naguanagua. Envíos a toda Venezuela.
+      </p>
       <div class="flex flex-wrap items-center justify-center gap-3">
-        <a href="#catalogo" class="inline-block btn-primary px-8 py-3 rounded-full text-sm font-medium tracking-wide">Ver catálogo</a>
-        <a href="#combos" class="inline-block px-7 py-3 rounded-full text-sm font-medium border border-[#1C1C1C]/20 bg-white/80 hover:bg-white">Combos rápidos</a>
+        <a href="#catalogo" class="inline-block btn-primary px-8 py-3 rounded-full text-sm font-medium tracking-wide shadow-md">Explorar catálogo</a>
+        <a href="#combos" class="inline-block px-7 py-3 rounded-full text-sm font-medium border border-[#B76E79]/40 bg-white/90 text-[#231917] hover:bg-white">Ver combos rápidos</a>
       </div>
     </div>
   </section>
@@ -82,8 +121,8 @@
   <section id="combos" class="max-w-6xl mx-auto px-4 pt-10 pb-2">
     <div class="flex items-end justify-between gap-2 mb-4">
       <div>
-        <span class="text-[10px] uppercase tracking-[0.2em] text-[#D4A373] font-semibold">Selección boutique</span>
-        <h2 class="serif text-xl md:text-2xl font-semibold">Combos y más pedidos</h2>
+        <span class="text-[10px] uppercase tracking-[0.22em] text-[#B76E79] font-semibold">Selección boutique</span>
+        <h2 class="serif text-2xl md:text-3xl font-semibold text-[#231917]">Combos y más pedidos</h2>
       </div>
     </div>
     <div id="combosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
@@ -93,27 +132,39 @@
   <section id="catalogo" class="max-w-6xl mx-auto px-4 py-10 md:py-14">
     <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
       <div>
-        <h2 class="serif text-2xl md:text-3xl font-semibold">Nuestros productos</h2>
-        <p class="text-xs text-neutral-500 mt-1">Precios al detal en USD · Toca cualquier producto para vista rápida</p>
+        <span class="text-[10px] uppercase tracking-[0.22em] text-[#B76E79] font-semibold">Catálogo completo</span>
+        <h2 class="serif text-2xl md:text-3xl font-semibold text-[#231917]">Nuestros productos</h2>
+        <p class="text-xs text-[#6E5A54] mt-1">Precios al detal en USD · Toca cualquier producto para vista rápida</p>
       </div>
-      <span id="contadorProductos" class="text-xs text-neutral-500 font-medium"></span>
+      <span id="contadorProductos" class="text-xs text-[#6E5A54] font-semibold bg-white border border-[#EEDFD7] px-3 py-1 rounded-full"></span>
     </div>
 
-    <!-- BARRA DE BÚSQUEDA Y FILTRO POR CATEGORÍA -->
-    <div class="bg-white border border-[#EDE8DF] rounded-2xl p-4 mb-6 space-y-3 shadow-sm">
+    <!-- BARRA DE BÚSQUEDA, CATEGORÍA Y ORDEN -->
+    <div class="bg-white border border-[#EEDFD7] rounded-3xl p-4 md:p-5 mb-7 space-y-3.5 shadow-sm">
       <div class="flex flex-col sm:flex-row gap-3">
-        <input
-          id="buscadorInput"
-          type="search"
-          placeholder="Buscar labial, brocha, rubor, base, cejas, kit..."
-          class="flex-1 rounded-xl border border-[#EDE8DF] bg-[#FDFBF7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#1C1C1C]"
-        >
+        <div class="relative flex-1">
+          <input
+            id="buscadorInput"
+            type="search"
+            placeholder="Buscar labial, brocha, rubor, base, cejas, kit..."
+            class="w-full rounded-xl border border-[#EEDFD7] bg-[#FDF8F5] px-4 py-2.5 text-sm text-[#231917] placeholder:text-[#9A857E] focus:outline-none focus:border-[#B76E79]"
+          >
+        </div>
         <select
           id="categoriaSelect"
           aria-label="Filtrar por categoría"
-          class="rounded-xl border border-[#EDE8DF] bg-[#FDFBF7] px-4 py-2.5 text-sm text-neutral-700 focus:outline-none focus:border-[#1C1C1C]"
+          class="rounded-xl border border-[#EEDFD7] bg-[#FDF8F5] px-4 py-2.5 text-sm text-[#231917] focus:outline-none focus:border-[#B76E79] cursor-pointer"
         ></select>
-        <button id="limpiarFiltrosBtn" type="button" class="px-4 py-2.5 rounded-xl border border-[#EDE8DF] text-xs font-medium text-neutral-700 hover:bg-[#F7F2EA]">
+        <select
+          id="ordenSelect"
+          aria-label="Ordenar productos"
+          class="rounded-xl border border-[#EEDFD7] bg-[#FDF8F5] px-4 py-2.5 text-sm text-[#231917] focus:outline-none focus:border-[#B76E79] cursor-pointer"
+        >
+          <option value="destacados">Destacados</option>
+          <option value="disponibles">Disponibles primero</option>
+          <option value="az">Nombre (A–Z)</option>
+        </select>
+        <button id="limpiarFiltrosBtn" type="button" class="px-4 py-2.5 rounded-xl border border-[#EEDFD7] text-xs font-semibold text-[#231917] hover:bg-[#F9EEF0] cursor-pointer">
           Limpiar
         </button>
       </div>
@@ -124,22 +175,22 @@
   </section>
 
   <!-- CONFIANZA -->
-  <section class="bg-[#1C1C1C] text-white py-12 md:py-16 px-4">
+  <section class="bg-[#231917] text-white py-12 md:py-16 px-4">
     <div class="max-w-6xl mx-auto">
       <h2 class="serif text-2xl md:text-3xl font-semibold text-center mb-2">Compra con confianza</h2>
-      <p class="text-center text-neutral-400 text-xs mb-10">Pensado para Venezuela</p>
+      <p class="text-center text-[#D8B4BA] text-xs mb-10">Pensado para Venezuela</p>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <div class="bg-white/5 rounded-2xl p-5 border border-white/10">
           <h3 class="font-semibold mb-1 text-sm">Delivery el mismo día</h3>
-          <p class="text-xs text-neutral-400 leading-relaxed">En Valencia y Naguanagua, tu pedido llega hoy. Coordinamos por WhatsApp.</p>
+          <p class="text-xs text-neutral-300 leading-relaxed">En Valencia y Naguanagua, tu pedido llega hoy. Coordinamos por WhatsApp.</p>
         </div>
         <div class="bg-white/5 rounded-2xl p-5 border border-white/10">
           <h3 class="font-semibold mb-1 text-sm">Envíos nacionales</h3>
-          <p class="text-xs text-neutral-400 leading-relaxed">MRW, Zoom y Tealca. Cobro a destino, tú pagas al recibir.</p>
+          <p class="text-xs text-neutral-300 leading-relaxed">MRW, Zoom y Tealca. Cobro a destino, tú pagas al recibir.</p>
         </div>
         <div class="bg-white/5 rounded-2xl p-5 border border-white/10">
           <h3 class="font-semibold mb-1 text-sm">Métodos de pago</h3>
-          <p class="text-xs text-neutral-400 leading-relaxed">Pago Móvil, Efectivo y Zinli. Tú eliges lo que te acomode.</p>
+          <p class="text-xs text-neutral-300 leading-relaxed">Pago Móvil, Efectivo y Zinli. Tú eliges lo que te acomode.</p>
         </div>
       </div>
     </div>
@@ -148,48 +199,64 @@
   <!-- FAQ -->
   <section class="max-w-3xl mx-auto px-4 py-12 md:py-16">
     <h2 class="serif text-2xl md:text-3xl font-semibold text-center mb-2">Preguntas frecuentes</h2>
-    <p class="text-center text-xs text-neutral-500 mb-8">Todo lo que necesitas saber antes de comprar</p>
+    <p class="text-center text-xs text-[#6E5A54] mb-8">Todo lo que necesitas saber antes de comprar</p>
     <div id="faqContainer" class="space-y-3"></div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-[#F7F2EA] border-t border-[#EDE8DF] py-8 px-4 text-center">
-    <p class="serif text-xl font-semibold mb-1">Innovación Cristal C.A.</p>
-    <p class="text-xs text-neutral-500 mb-4">Maquillaje que realza tu belleza natural.</p>
-    <p class="text-[11px] text-neutral-400">© 2026 Innovación Cristal C.A. · Venezuela · WhatsApp +58 414-5000096</p>
+  <footer class="bg-[#F7EAE4] border-t border-[#EEDFD7] py-8 px-4 text-center">
+    <p class="serif text-xl font-semibold mb-1 text-[#231917]">Innovación Cristal C.A.</p>
+    <p class="text-xs text-[#6E5A54] mb-4">Maquillaje que realza tu belleza natural.</p>
+    <p class="text-[11px] text-[#8E7871]">© 2026 Innovación Cristal C.A. · Venezuela · WhatsApp +58 414-5000096</p>
   </footer>
 
-  <!-- BOTÓN FLOTANTE WHATSAPP -->
-  <a
-    href="https://wa.me/584145000096?text=%C2%A1Hola%20Innovaci%C3%B3n%20Cristal%20C.A.!%20Quiero%20consultar%20el%20cat%C3%A1logo."
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Escribir por WhatsApp"
-    class="fixed bottom-5 right-5 z-30 btn-whatsapp w-13 h-13 px-4 py-3 rounded-full shadow-xl flex items-center gap-2 text-xs font-semibold"
-  >
-    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-    <span class="hidden sm:inline">WhatsApp</span>
-  </a>
+  <!-- BARRA FIJA INFERIOR DE WHATSAPP -->
+  <div class="fixed bottom-0 left-0 right-0 z-30 bg-[#231917]/95 backdrop-blur-md border-t border-[#B76E79]/30 px-4 py-2.5 shadow-2xl">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <div class="hidden sm:block">
+        <p class="text-xs font-semibold text-white">¿Tienes dudas con un tono o pedido?</p>
+        <p class="text-[11px] text-[#D8B4BA]">Delivery hoy en Valencia y Naguanagua · Envíos nacionales</p>
+      </div>
+      <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
+        <button id="bottomCartBtn" type="button" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition cursor-pointer">
+          Carrito (<span id="bottomCartCount">0</span>)
+        </button>
+        <a
+          href="https://wa.me/584145000096?text=%C2%A1Hola%20Innovaci%C3%B3n%20Cristal%20C.A.!%20Quiero%20consultar%20el%20cat%C3%A1logo%20y%20disponibilidad."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp px-5 py-2.5 rounded-full text-xs font-bold flex items-center gap-2 shadow-lg"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span>Escribir por WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- OVERLAY -->
-  <div id="overlay" class="overlay hidden fixed inset-0 bg-black/40 z-40"></div>
+  <div id="overlay" class="overlay hidden fixed inset-0 bg-black/45 z-40"></div>
 
   <!-- MODAL VISTA RÁPIDA -->
   <div id="quickViewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div class="bg-[#FDFBF7] border border-[#EDE8DF] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#EDE8DF]">
-        <span id="qvCategoria" class="text-[11px] uppercase tracking-wider text-[#D4A373] font-semibold"></span>
-        <button id="closeQuickView" type="button" class="p-1.5 rounded-full hover:bg-[#EDE8DF]">✕</button>
+    <div class="bg-[#FDF8F5] border border-[#EEDFD7] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#EEDFD7]">
+        <span id="qvCategoria" class="text-[11px] uppercase tracking-wider text-[#B76E79] font-semibold"></span>
+        <button id="closeQuickView" type="button" class="p-1.5 rounded-full hover:bg-[#EEDFD7] cursor-pointer">✕</button>
       </div>
-      <div class="bg-white aspect-square max-h-80 w-full flex items-center justify-center border-b border-[#F7F2EA]">
+      <div class="bg-white aspect-square max-h-72 w-full flex items-center justify-center border-b border-[#F7EAE4]">
         <img id="qvImg" src="" alt="" class="foto-sin-zoom">
       </div>
       <div class="p-5 space-y-3">
         <div class="flex items-start justify-between gap-2">
           <h3 id="qvNombre" class="serif text-xl font-semibold"></h3>
-          <span id="qvRef" class="text-[11px] text-neutral-400"></span>
+          <span id="qvRef" class="text-[11px] text-[#8E7871]"></span>
         </div>
-        <p id="qvDesc" class="text-xs text-neutral-600 leading-relaxed"></p>
+        <p id="qvDesc" class="text-xs text-[#5C4944] leading-relaxed"></p>
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-[#8E7871] mb-1.5">Selecciona tono</p>
+          <div id="qvTonos" class="flex flex-wrap gap-1.5"></div>
+        </div>
         <div class="flex items-center justify-between pt-2">
           <span id="qvPrecio" class="serif text-2xl font-semibold"></span>
           <div class="flex items-center gap-2">
@@ -202,34 +269,34 @@
   </div>
 
   <!-- CARRITO LATERAL -->
-  <aside id="cartDrawer" class="cart-drawer closed fixed top-0 right-0 h-full w-full max-w-sm bg-[#FDFBF7] z-50 shadow-2xl flex flex-col">
-    <div class="flex items-center justify-between p-4 border-b border-[#EDE8DF]">
+  <aside id="cartDrawer" class="cart-drawer closed fixed top-0 right-0 h-full w-full max-w-sm bg-[#FDF8F5] z-50 shadow-2xl flex flex-col">
+    <div class="flex items-center justify-between p-4 border-b border-[#EEDFD7]">
       <h3 class="serif text-lg font-semibold">Tu carrito</h3>
-      <button id="closeCart" type="button" class="p-2 rounded-full hover:bg-[#EDE8DF] transition">✕</button>
+      <button id="closeCart" type="button" class="p-2 rounded-full hover:bg-[#EEDFD7] transition cursor-pointer">✕</button>
     </div>
     <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3 scrollbar-hide"></div>
-    <div class="border-t border-[#EDE8DF] p-4 space-y-2.5">
+    <div class="border-t border-[#EEDFD7] p-4 space-y-2.5 bg-white">
       <div class="grid grid-cols-1 gap-2">
-        <select id="entregaSelect" class="rounded-xl border border-[#EDE8DF] bg-white px-3 py-2 text-xs text-neutral-700">
+        <select id="entregaSelect" class="rounded-xl border border-[#EEDFD7] bg-[#FDF8F5] px-3 py-2 text-xs text-[#231917]">
           <option value="Delivery Valencia / Naguanagua (mismo día)">Delivery Valencia / Naguanagua (mismo día)</option>
           <option value="Envío nacional MRW (cobro a destino)">Envío nacional MRW (cobro a destino)</option>
           <option value="Envío nacional Zoom (cobro a destino)">Envío nacional Zoom (cobro a destino)</option>
           <option value="Envío nacional Tealca (cobro a destino)">Envío nacional Tealca (cobro a destino)</option>
         </select>
-        <select id="pagoSelect" class="rounded-xl border border-[#EDE8DF] bg-white px-3 py-2 text-xs text-neutral-700">
+        <select id="pagoSelect" class="rounded-xl border border-[#EEDFD7] bg-[#FDF8F5] px-3 py-2 text-xs text-[#231917]">
           <option value="Pago Móvil">Pago Móvil</option>
           <option value="Zinli">Zinli</option>
           <option value="Efectivo">Efectivo</option>
         </select>
       </div>
       <div class="flex justify-between items-center pt-1">
-        <span class="text-sm text-neutral-600">Total</span>
+        <span class="text-sm text-[#5C4944]">Total</span>
         <span id="cartTotal" class="serif text-xl font-semibold">$0.00</span>
       </div>
       <button id="checkoutBtn" type="button" class="btn-whatsapp w-full py-3 rounded-full text-sm font-semibold flex items-center justify-center gap-2">
         Finalizar pedido por WhatsApp
       </button>
-      <p class="text-[10px] text-center text-neutral-400">Se abrirá WhatsApp con tu pedido y preferencias listas</p>
+      <p class="text-[10px] text-center text-[#8E7871]">Se abrirá WhatsApp con tu pedido y preferencias listas</p>
     </div>
   </aside>
 
@@ -260,36 +327,36 @@
     ];
 
     const productos = [
-      { id: "mg-003", marca: "Max Glow", categoria: "Kits", nombre: "Bling Bling Caja", ref: "MG-003", descripcion: "Presentación en caja Bling Bling.", precioMayorUsd: 0, imagen: "img130.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-005", marca: "Max Glow", categoria: "Brochas y Accesorios", nombre: "Instant Makeup Brush Cleaner Caja", ref: "MG-005", descripcion: "Limpiador instantáneo de brochas en caja.", precioMayorUsd: 0, imagen: "img132.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-006", marca: "Max Glow", categoria: "Kits", nombre: "Holiday Glam Kit", ref: "MG-006", descripcion: "Kit de temporada Holiday Glam.", precioMayorUsd: 0, imagen: "img142.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-007", marca: "Max Glow", categoria: "Kits", nombre: "Christmas Ultimate Glow Kit", ref: "MG-007", descripcion: "Kit especial Christmas Ultimate Glow.", precioMayorUsd: 0, imagen: "img143.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-008", marca: "Max Glow", categoria: "Rubor y Contorno", nombre: "Colour Sculp Duo Rubor Contorno", ref: "MG-008", descripcion: "Dúo de rubor y contorno.", precioMayorUsd: 0, imagen: "img625.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-010", marca: "Max Glow", categoria: "Brochas y Accesorios", nombre: "Espejo Plegable", ref: "MG-010", descripcion: "Espejo portátil plegable.", precioMayorUsd: 0, imagen: "img803.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-011", marca: "Max Glow", categoria: "Skincare y Limpieza", nombre: "Limpiador En Bálsamo Con Espátula", ref: "MG-011", descripcion: "Bálsamo limpiador con espátula.", precioMayorUsd: 0, imagen: "img2331.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-015", marca: "Max Glow", categoria: "Skincare y Limpieza", nombre: "Parches Miracle Estrella", ref: "MG-015", descripcion: "Parches en forma de estrella.", precioMayorUsd: 0, imagen: "img954.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-016", marca: "Max Glow", categoria: "Skincare y Limpieza", nombre: "Mascarilla Hydro Reset", ref: "MG-016", descripcion: "Mascarilla hidratante Hydro Reset.", precioMayorUsd: 0, imagen: "img955.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-017", marca: "Max Glow", categoria: "Rostro y Bases", nombre: "Base Natural Matte Finish Set", ref: "MG-017", descripcion: "Set base acabado mate natural.", precioMayorUsd: 0, imagen: "img1951.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-019", marca: "Max Glow", categoria: "Cejas", nombre: "Stay It Eyebrow Gel Tubo Caja", ref: "MG-019", descripcion: "Gel de cejas en tubo con caja.", precioMayorUsd: 0, imagen: "img1978.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-020", marca: "Max Glow", categoria: "Cejas", nombre: "Brow Lamination Gel Cejas", ref: "MG-020", descripcion: "Gel laminador para cejas.", precioMayorUsd: 0, imagen: "img1981.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-022", marca: "Max Glow", categoria: "Rubor y Contorno", nombre: "Summer Glow Bronzer Tono A", ref: "MG-022", descripcion: "Bronzer Summer Glow tono A.", precioMayorUsd: 0, imagen: "img2137.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-034", marca: "Max Glow", categoria: "Rubor y Contorno", nombre: "Cheek It Paleta Rubores A", ref: "MG-034", descripcion: "Paleta de rubores Cheek It.", precioMayorUsd: 0, imagen: "img2384.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-042", marca: "Max Glow", categoria: "Labiales y Gloss", nombre: "Soothing Lip Oil Tonos 01 a 06", ref: "MG-042", descripcion: "Lip oil calmante tonos 01 a 06.", precioMayorUsd: 0, imagen: "img2485.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-055", marca: "Max Glow", categoria: "Rubor y Contorno", nombre: "Cheek Color Liquid Blush Caja", ref: "MG-055", descripcion: "Rubor líquido en caja.", precioMayorUsd: 0, imagen: "img2652.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-060", marca: "Max Glow", categoria: "Labiales y Gloss", nombre: "Beauty Glow Lipbalm Llavero", ref: "MG-060", descripcion: "Bálsamo labial tipo llavero.", precioMayorUsd: 0, imagen: "img2773.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-062", marca: "Max Glow", categoria: "Labiales y Gloss", nombre: "Shiny Gloss Set 6 Tonos", ref: "MG-062", descripcion: "Set Shiny Gloss 6 tonos.", precioMayorUsd: 0, imagen: "img2866.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-081", marca: "Max Glow", categoria: "Rostro y Bases", nombre: "Setting It Loose Powder Polvo Suelto", ref: "MG-081", descripcion: "Polvo suelto fijador.", precioMayorUsd: 0, imagen: "img3145.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-085", marca: "Max Glow", categoria: "Labiales y Gloss", nombre: "Classic Lips Matte Lipstick Caja", ref: "MG-085", descripcion: "Labial mate en caja.", precioMayorUsd: 0, imagen: "img3094.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-087", marca: "Max Glow", categoria: "Labiales y Gloss", nombre: "Classic Lips Tonos Set 6", ref: "MG-087", descripcion: "Set 6 tonos Classic Lips.", precioMayorUsd: 0, imagen: "img3100.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-088", marca: "Max Glow", categoria: "Rubor y Contorno", nombre: "Cheek It Blush Powder Caja y Envase", ref: "MG-088", descripcion: "Rubor compacto caja y envase.", precioMayorUsd: 0, imagen: "img3103.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-089", marca: "Max Glow", categoria: "Rostro y Bases", nombre: "Matte Compact Powder Polvo", ref: "MG-089", descripcion: "Polvo compacto mate.", precioMayorUsd: 0, imagen: "img3139.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-112", marca: "Max Glow", categoria: "Kits", nombre: "Set Lip Gloss Blush Cream Corazón", ref: "MG-112", descripcion: "Set lip gloss y rubor corazón.", precioMayorUsd: 0, imagen: "img3304.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-113", marca: "Max Glow", categoria: "Skincare y Limpieza", nombre: "Parches Hydrogel Ojos", ref: "MG-113", descripcion: "Parches de hidrogel para ojos.", precioMayorUsd: 0, imagen: "img3307.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-122", marca: "Max Glow", categoria: "Labiales y Gloss", nombre: "Drops Tint Goteros Set 6", ref: "MG-122", descripcion: "Set 6 goteros Drops Tint.", precioMayorUsd: 0, imagen: "img3458.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-176", marca: "Max Glow", categoria: "Skincare y Limpieza", nombre: "Oil Control Paper Té Verde", ref: "MG-176", descripcion: "Papel matificante de té verde.", precioMayorUsd: 0, imagen: "img3851.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-178", marca: "Max Glow", categoria: "Brochas y Accesorios", nombre: "Set Brochas Rosa 6 Piezas", ref: "MG-178", descripcion: "Set 6 brochas rosa.", precioMayorUsd: 0, imagen: "img3921.jpg", tonos: ["Único"], agotado: false },
-      { id: "db-1", marca: "Dolce Bella", categoria: "Labiales y Gloss", nombre: "Gelly Glaze Lip Mask", ref: "REF. 77410", descripcion: "Bálsamo ultra-hidratante con toque de color translúcido y acabado jugoso.", precioMayorUsd: 4.17, imagen: "https://images.unsplash.com/photo-1631214540553-ff044a3ff1d4?w=600&q=80", tonos: ["1 Juicy Peach", "3 Pink Irresistible"], agotado: true },
-      { id: "db-2", marca: "Dolce Bella", categoria: "Labiales y Gloss", nombre: "Nourishing Lip Mask", ref: "REF. 34862", descripcion: "Mascarilla nutritiva marmoleada con aceite de frambuesa, karité y coco.", precioMayorUsd: 4.17, imagen: "https://images.unsplash.com/photo-1596704017254-9b121068fb31?w=600&q=80", tonos: ["1 Rose Creamside", "2 Fruity Tuitti"], agotado: false }
+      { id: "mg-003", marca: "Max Glow", categoria: "Kits", nombre: "Bling Bling Caja", ref: "MG-003", descripcion: "Presentación en caja Bling Bling.", precioMayorUsd: 0, imagen: "img130.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-005", marca: "Max Glow", categoria: "Brochas y Accesorios", nombre: "Instant Makeup Brush Cleaner Caja", ref: "MG-005", descripcion: "Limpiador instantáneo de brochas en caja.", precioMayorUsd: 0, imagen: "img132.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-006", marca: "Max Glow", categoria: "Kits", nombre: "Holiday Glam Kit", ref: "MG-006", descripcion: "Kit de temporada Holiday Glam.", precioMayorUsd: 0, imagen: "img142.jpg", tonos: ["Único"], agotado: false, stockLimitado: true },
+      { id: "mg-007", marca: "Max Glow", categoria: "Kits", nombre: "Christmas Ultimate Glow Kit", ref: "MG-007", descripcion: "Kit especial Christmas Ultimate Glow.", precioMayorUsd: 0, imagen: "img143.jpg", tonos: ["Único"], agotado: false, stockLimitado: true },
+      { id: "mg-008", marca: "Max Glow", categoria: "Rubor y Contorno", nombre: "Colour Sculp Duo Rubor Contorno", ref: "MG-008", descripcion: "Dúo de rubor y contorno.", precioMayorUsd: 0, imagen: "img625.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-010", marca: "Max Glow", categoria: "Brochas y Accesorios", nombre: "Espejo Plegable", ref: "MG-010", descripcion: "Espejo portátil plegable.", precioMayorUsd: 0, imagen: "img803.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-011", marca: "Max Glow", categoria: "Skincare y Limpieza", nombre: "Limpiador En Bálsamo Con Espátula", ref: "MG-011", descripcion: "Bálsamo limpiador con espátula.", precioMayorUsd: 0, imagen: "img2331.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-015", marca: "Max Glow", categoria: "Skincare y Limpieza", nombre: "Parches Miracle Estrella", ref: "MG-015", descripcion: "Parches en forma de estrella.", precioMayorUsd: 0, imagen: "img954.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-016", marca: "Max Glow", categoria: "Skincare y Limpieza", nombre: "Mascarilla Hydro Reset", ref: "MG-016", descripcion: "Mascarilla hidratante Hydro Reset.", precioMayorUsd: 0, imagen: "img955.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-017", marca: "Max Glow", categoria: "Rostro y Bases", nombre: "Base Natural Matte Finish Set", ref: "MG-017", descripcion: "Set base acabado mate natural.", precioMayorUsd: 0, imagen: "img1951.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-019", marca: "Max Glow", categoria: "Cejas", nombre: "Stay It Eyebrow Gel Tubo Caja", ref: "MG-019", descripcion: "Gel de cejas en tubo con caja.", precioMayorUsd: 0, imagen: "img1978.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-020", marca: "Max Glow", categoria: "Cejas", nombre: "Brow Lamination Gel Cejas", ref: "MG-020", descripcion: "Gel laminador para cejas.", precioMayorUsd: 0, imagen: "img1981.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-022", marca: "Max Glow", categoria: "Rubor y Contorno", nombre: "Summer Glow Bronzer Tono A", ref: "MG-022", descripcion: "Bronzer Summer Glow tono A.", precioMayorUsd: 0, imagen: "img2137.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-034", marca: "Max Glow", categoria: "Rubor y Contorno", nombre: "Cheek It Paleta Rubores A", ref: "MG-034", descripcion: "Paleta de rubores Cheek It.", precioMayorUsd: 0, imagen: "img2384.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-042", marca: "Max Glow", categoria: "Labiales y Gloss", nombre: "Soothing Lip Oil Tonos 01 a 06", ref: "MG-042", descripcion: "Lip oil calmante tonos 01 a 06.", precioMayorUsd: 0, imagen: "img2485.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-055", marca: "Max Glow", categoria: "Rubor y Contorno", nombre: "Cheek Color Liquid Blush Caja", ref: "MG-055", descripcion: "Rubor líquido en caja.", precioMayorUsd: 0, imagen: "img2652.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-060", marca: "Max Glow", categoria: "Labiales y Gloss", nombre: "Beauty Glow Lipbalm Llavero", ref: "MG-060", descripcion: "Bálsamo labial tipo llavero.", precioMayorUsd: 0, imagen: "img2773.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-062", marca: "Max Glow", categoria: "Labiales y Gloss", nombre: "Shiny Gloss Set 6 Tonos", ref: "MG-062", descripcion: "Set Shiny Gloss 6 tonos.", precioMayorUsd: 0, imagen: "img2866.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-081", marca: "Max Glow", categoria: "Rostro y Bases", nombre: "Setting It Loose Powder Polvo Suelto", ref: "MG-081", descripcion: "Polvo suelto fijador.", precioMayorUsd: 0, imagen: "img3145.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-085", marca: "Max Glow", categoria: "Labiales y Gloss", nombre: "Classic Lips Matte Lipstick Caja", ref: "MG-085", descripcion: "Labial mate en caja.", precioMayorUsd: 0, imagen: "img3094.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-087", marca: "Max Glow", categoria: "Labiales y Gloss", nombre: "Classic Lips Tonos Set 6", ref: "MG-087", descripcion: "Set 6 tonos Classic Lips.", precioMayorUsd: 0, imagen: "img3100.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-088", marca: "Max Glow", categoria: "Rubor y Contorno", nombre: "Cheek It Blush Powder Caja y Envase", ref: "MG-088", descripcion: "Rubor compacto caja y envase.", precioMayorUsd: 0, imagen: "img3103.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-089", marca: "Max Glow", categoria: "Rostro y Bases", nombre: "Matte Compact Powder Polvo", ref: "MG-089", descripcion: "Polvo compacto mate.", precioMayorUsd: 0, imagen: "img3139.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-112", marca: "Max Glow", categoria: "Kits", nombre: "Set Lip Gloss Blush Cream Corazón", ref: "MG-112", descripcion: "Set lip gloss y rubor corazón.", precioMayorUsd: 0, imagen: "img3304.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-113", marca: "Max Glow", categoria: "Skincare y Limpieza", nombre: "Parches Hydrogel Ojos", ref: "MG-113", descripcion: "Parches de hidrogel para ojos.", precioMayorUsd: 0, imagen: "img3307.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-122", marca: "Max Glow", categoria: "Labiales y Gloss", nombre: "Drops Tint Goteros Set 6", ref: "MG-122", descripcion: "Set 6 goteros Drops Tint.", precioMayorUsd: 0, imagen: "img3458.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-176", marca: "Max Glow", categoria: "Skincare y Limpieza", nombre: "Oil Control Paper Té Verde", ref: "MG-176", descripcion: "Papel matificante de té verde.", precioMayorUsd: 0, imagen: "img3851.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "mg-178", marca: "Max Glow", categoria: "Brochas y Accesorios", nombre: "Set Brochas Rosa 6 Piezas", ref: "MG-178", descripcion: "Set 6 brochas rosa.", precioMayorUsd: 0, imagen: "img3921.jpg", tonos: ["Único"], agotado: false, stockLimitado: false },
+      { id: "db-1", marca: "Dolce Bella", categoria: "Labiales y Gloss", nombre: "Gelly Glaze Lip Mask", ref: "REF. 77410", descripcion: "Bálsamo ultra-hidratante con toque de color translúcido y acabado jugoso.", precioMayorUsd: 4.17, imagen: "https://images.unsplash.com/photo-1631214540553-ff044a3ff1d4?w=600&q=80", tonos: ["1 Juicy Peach", "3 Pink Irresistible"], agotado: true, stockLimitado: false },
+      { id: "db-2", marca: "Dolce Bella", categoria: "Labiales y Gloss", nombre: "Nourishing Lip Mask", ref: "REF. 34862", descripcion: "Mascarilla nutritiva marmoleada con aceite de frambuesa, karité y coco.", precioMayorUsd: 4.17, imagen: "https://images.unsplash.com/photo-1596704017254-9b121068fb31?w=600&q=80", tonos: ["1 Rose Creamside", "2 Fruity Tuitti"], agotado: false, stockLimitado: true }
     ];
 
     const faqs = [
@@ -300,9 +367,11 @@
 
     let filtroMarcaActual = "TODAS";
     let filtroCategoriaActual = "Todas";
+    let ordenActual = "destacados";
     let textoBusqueda = "";
     let carrito = [];
     let productoVistaRapidaId = null;
+    let tonoVistaRapida = null;
 
     function normalizarTexto(txt) {
       return (txt || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -324,14 +393,15 @@
         const items = c.ids.map(id => productos.find(p => p.id === id)).filter(Boolean);
         const totalCombo = items.reduce((sum, p) => sum + obtenerPrecioPublico(p), 0).toFixed(2);
         return `
-          <div class="bg-white border border-[#EDE8DF] rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="bg-white border border-[#EEDFD7] rounded-2xl p-5 flex flex-col justify-between gap-3 hover:border-[#B76E79] transition shadow-sm">
             <div>
-              <h3 class="serif text-lg font-semibold">${c.titulo}</h3>
-              <p class="text-xs text-neutral-500 mt-0.5">${c.detalle}</p>
+              <span class="text-[10px] uppercase tracking-widest text-[#B76E79] font-semibold">Combo listo</span>
+              <h3 class="serif text-xl font-semibold text-[#231917] mt-0.5">${c.titulo}</h3>
+              <p class="text-xs text-[#6E5A54] mt-1">${c.detalle}</p>
             </div>
-            <div class="flex items-center justify-between pt-2 border-t border-[#F7F2EA]">
-              <span class="serif text-base font-semibold">$${totalCombo}</span>
-              <button type="button" onclick="agregarCombo('${c.id}')" class="btn-primary text-xs px-4 py-2 rounded-full font-medium">Agregar combo</button>
+            <div class="flex items-center justify-between pt-3 border-t border-[#F7EAE4]">
+              <span class="serif text-lg font-semibold">$${totalCombo}</span>
+              <button type="button" onclick="agregarCombo('${c.id}')" class="btn-rose text-xs px-4 py-2 rounded-full font-semibold">Agregar combo</button>
             </div>
           </div>
         `;
@@ -367,10 +437,10 @@
           <button
             type="button"
             data-categoria="${cat}"
-            class="chip-cat text-xs px-3.5 py-1.5 rounded-full border cursor-pointer transition ${
+            class="chip-cat text-xs px-4 py-2 rounded-full border font-medium ${
               activa
-                ? "bg-[#1C1C1C] text-white border-[#1C1C1C]"
-                : "bg-[#FDFBF7] text-neutral-700 border-[#EDE8DF] hover:bg-[#F7F2EA]"
+                ? "bg-[#B76E79] text-white border-[#B76E79] shadow-sm"
+                : "bg-[#FDF8F5] text-[#231917] border-[#EEDFD7] hover:bg-[#F9EEF0]"
             }"
           >${cat}</button>
         `;
@@ -390,17 +460,23 @@
       const contador = document.getElementById("contadorProductos");
       const q = normalizarTexto(textoBusqueda.trim());
 
-      const visibles = productos.filter(p => {
-        const pasaMarca = filtroMarcaActual === "TODAS" || p.marca === filtroMarcaActual;
-        const pasaCat = filtroCategoriaActual === "Todas" || p.categoria === filtroCategoriaActual;
-        const pasaTexto = !q || normalizarTexto(`${p.nombre} ${p.marca} ${p.categoria} ${p.ref} ${p.descripcion}`).includes(q);
-        return pasaMarca && pasaCat && pasaTexto;
-      });
+      const visibles = productos
+        .filter(p => {
+          const pasaMarca = filtroMarcaActual === "TODAS" || p.marca === filtroMarcaActual;
+          const pasaCat = filtroCategoriaActual === "Todas" || p.categoria === filtroCategoriaActual;
+          const pasaTexto = !q || normalizarTexto(`${p.nombre} ${p.marca} ${p.categoria} ${p.ref} ${p.descripcion}`).includes(q);
+          return pasaMarca && pasaCat && pasaTexto;
+        })
+        .sort((a, b) => {
+          if (ordenActual === "az") return a.nombre.localeCompare(b.nombre, "es");
+          if (ordenActual === "disponibles") return Number(Boolean(a.agotado)) - Number(Boolean(b.agotado));
+          return Number(Boolean(b.stockLimitado)) - Number(Boolean(a.stockLimitado));
+        });
 
       contador.textContent = `${visibles.length} productos`;
 
       if (visibles.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-[#EDE8DF] text-sm text-neutral-500">No encontramos cosméticos con ese filtro.</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-[#EEDFD7] text-sm text-[#6E5A54]">No encontramos cosméticos con ese filtro.</div>`;
         return;
       }
 
@@ -410,8 +486,8 @@
         const rutaImg = obtenerRutaImagen(p);
 
         return `
-          <article class="producto-card bg-white rounded-2xl overflow-hidden border border-[#EDE8DF] flex flex-col ${agotado ? "opacity-90" : ""}">
-            <div class="relative aspect-square bg-white border-b border-[#F7F2EA] overflow-hidden cursor-pointer" onclick="abrirVistaRapida('${p.id}')">
+          <article class="producto-card bg-white rounded-2xl overflow-hidden border border-[#EEDFD7] flex flex-col ${agotado ? "opacity-90" : ""}">
+            <div class="relative aspect-square bg-white border-b border-[#F7EAE4] overflow-hidden cursor-pointer" onclick="abrirVistaRapida('${p.id}')">
               <img
                 src="${rutaImg}"
                 alt="${p.nombre}"
@@ -423,22 +499,26 @@
                 ? `<span class="absolute top-3 left-3 badge-agotado text-[10px] font-semibold px-2.5 py-1 rounded-full">AGOTADO</span>`
                 : `<span class="absolute top-3 left-3 badge text-[10px] font-semibold px-2.5 py-1 rounded-full">${p.categoria}</span>`
               }
+              ${!agotado && p.stockLimitado
+                ? `<span class="absolute top-3 right-3 badge-stock text-[10px] font-semibold px-2 py-0.5 rounded-full">Stock limitado</span>`
+                : ""
+              }
             </div>
             <div class="p-4 flex flex-col flex-1">
               <div class="flex items-start justify-between gap-2 mb-1">
-                <h3 class="font-semibold text-sm leading-tight cursor-pointer hover:underline" onclick="abrirVistaRapida('${p.id}')">${p.nombre}</h3>
-                <span class="text-[9px] text-neutral-400 whitespace-nowrap">${p.ref}</span>
+                <h3 class="font-semibold text-sm leading-tight cursor-pointer hover:text-[#B76E79]" onclick="abrirVistaRapida('${p.id}')">${p.nombre}</h3>
+                <span class="text-[9px] text-[#8E7871] whitespace-nowrap">${p.ref}</span>
               </div>
-              <p class="text-[11px] text-neutral-500 leading-relaxed mb-3 flex-1">${p.descripcion}</p>
+              <p class="text-[11px] text-[#6E5A54] leading-relaxed mb-3 flex-1">${p.descripcion}</p>
               <div class="mb-3">
-                <p class="text-[10px] uppercase tracking-wider text-neutral-400 mb-1.5">Tono</p>
+                <p class="text-[10px] uppercase tracking-wider text-[#8E7871] mb-1.5">Tono</p>
                 <div class="flex flex-wrap gap-1.5" data-tonos="${p.id}">
                   ${p.tonos.map((t, i) => `
-                    <button type="button" class="tono-btn text-[11px] px-3 py-1.5 rounded-full border border-[#EDE8DF] bg-white ${i === 0 ? "active" : ""}" data-tono="${t}" data-producto="${p.id}" ${agotado ? "disabled" : ""}>${t}</button>
+                    <button type="button" class="tono-btn text-[11px] px-3 py-1.5 rounded-full border border-[#EEDFD7] bg-white ${i === 0 ? "active" : ""}" data-tono="${t}" data-producto="${p.id}" ${agotado ? "disabled" : ""}>${t}</button>
                   `).join("")}
                 </div>
               </div>
-              <div class="flex items-center justify-between mt-auto pt-2 border-t border-[#F7F2EA]">
+              <div class="flex items-center justify-between mt-auto pt-2 border-t border-[#F7EAE4]">
                 <span class="serif text-lg font-semibold">$${precioPublico}</span>
                 ${agotado
                   ? `<button type="button" class="text-xs px-4 py-2 rounded-full font-medium bg-neutral-200 text-neutral-500 cursor-not-allowed" disabled>Agotado</button>`
@@ -460,10 +540,18 @@
     }
 
     const qvModal = document.getElementById("quickViewModal");
+    function actualizarEnlaceQvWhatsapp() {
+      const p = productos.find(item => item.id === productoVistaRapidaId);
+      if (!p) return;
+      const texto = `¡Hola ${NOMBRE_TIENDA}! ¿Tienen disponible ${p.nombre} (${p.ref}) en tono ${tonoVistaRapida || p.tonos[0]}?`;
+      document.getElementById("qvWhatsapp").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
+    }
+
     function abrirVistaRapida(productoId) {
       const p = productos.find(item => item.id === productoId);
       if (!p) return;
       productoVistaRapidaId = p.id;
+      tonoVistaRapida = p.tonos[0] || "Único";
       document.getElementById("qvCategoria").textContent = `${p.marca} · ${p.categoria}`;
       document.getElementById("qvImg").src = obtenerRutaImagen(p);
       document.getElementById("qvImg").alt = p.nombre;
@@ -471,8 +559,21 @@
       document.getElementById("qvRef").textContent = p.ref;
       document.getElementById("qvDesc").textContent = p.descripcion;
       document.getElementById("qvPrecio").textContent = `$${obtenerPrecioPublico(p).toFixed(2)}`;
-      const msg = encodeURIComponent(`¡Hola ${NOMBRE_TIENDA}! ¿Tienen disponible ${p.nombre} (${p.ref})?`);
-      document.getElementById("qvWhatsapp").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+      const qvTonos = document.getElementById("qvTonos");
+      qvTonos.innerHTML = p.tonos.map((t, i) => `
+        <button type="button" class="tono-btn text-[11px] px-3 py-1.5 rounded-full border border-[#EEDFD7] bg-white ${i === 0 ? "active" : ""}" data-qv-tono="${t}" ${p.agotado ? "disabled" : ""}>${t}</button>
+      `).join("");
+      qvTonos.querySelectorAll("button:not([disabled])").forEach(btn => {
+        btn.addEventListener("click", () => {
+          qvTonos.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          tonoVistaRapida = btn.dataset.qvTono;
+          actualizarEnlaceQvWhatsapp();
+        });
+      });
+      actualizarEnlaceQvWhatsapp();
+
       const addBtn = document.getElementById("qvAddBtn");
       addBtn.disabled = Boolean(p.agotado);
       addBtn.textContent = p.agotado ? "Agotado" : "Agregar";
@@ -492,8 +593,9 @@
     document.getElementById("closeQuickView").addEventListener("click", cerrarVistaRapida);
     document.getElementById("qvAddBtn").addEventListener("click", () => {
       if (!productoVistaRapidaId) return;
+      const tono = tonoVistaRapida;
       cerrarVistaRapida();
-      agregarAlCarrito(productoVistaRapidaId);
+      agregarAlCarrito(productoVistaRapidaId, tono);
     });
 
     document.getElementById("buscadorInput").addEventListener("input", (e) => {
@@ -507,14 +609,21 @@
       renderCatalogo();
     });
 
+    document.getElementById("ordenSelect").addEventListener("change", (e) => {
+      ordenActual = e.target.value;
+      renderCatalogo();
+    });
+
     document.getElementById("limpiarFiltrosBtn").addEventListener("click", () => {
       filtroMarcaActual = "TODAS";
       filtroCategoriaActual = "Todas";
+      ordenActual = "destacados";
       textoBusqueda = "";
       document.getElementById("buscadorInput").value = "";
+      document.getElementById("ordenSelect").value = "destacados";
       document.querySelectorAll(".filtro-marca").forEach(b => {
         const activo = b.dataset.marca === "TODAS";
-        b.className = `filtro-marca text-xs px-3 py-1.5 rounded-full ${activo ? "bg-[#1C1C1C] text-white" : "bg-[#F7F2EA] text-neutral-700 hover:bg-[#EDE8DF]"}`;
+        b.className = `filtro-marca text-xs px-3.5 py-1.5 rounded-full cursor-pointer ${activo ? "bg-[#231917] text-white" : "bg-[#F9EEF0] text-[#231917] hover:bg-[#EEDFD7]"}`;
       });
       sincronizarControlesCategoria();
       renderCatalogo();
@@ -525,17 +634,17 @@
         filtroMarcaActual = btn.dataset.marca;
         document.querySelectorAll(".filtro-marca").forEach(b => {
           const activo = b.dataset.marca === filtroMarcaActual;
-          b.className = `filtro-marca text-xs px-3 py-1.5 rounded-full ${activo ? "bg-[#1C1C1C] text-white" : "bg-[#F7F2EA] text-neutral-700 hover:bg-[#EDE8DF]"}`;
+          b.className = `filtro-marca text-xs px-3.5 py-1.5 rounded-full cursor-pointer ${activo ? "bg-[#231917] text-white" : "bg-[#F9EEF0] text-[#231917] hover:bg-[#EEDFD7]"}`;
         });
         renderCatalogo();
       });
     });
 
-    function agregarAlCarrito(productoId) {
+    function agregarAlCarrito(productoId, tonoForzado) {
       const producto = productos.find(p => p.id === productoId);
       if (!producto || producto.agotado) return;
       const tonoActivo = document.querySelector(`.tono-btn[data-producto="${productoId}"].active`);
-      const tono = tonoActivo ? tonoActivo.dataset.tono : producto.tonos[0];
+      const tono = tonoForzado || (tonoActivo ? tonoActivo.dataset.tono : producto.tonos[0]);
       const precio = obtenerPrecioPublico(producto);
       const existente = carrito.find(item => item.id === productoId && item.tono === tono);
       if (existente) existente.cantidad += 1;
@@ -547,24 +656,27 @@
     function actualizarCarrito() {
       const cartItems = document.getElementById("cartItems");
       const cartCount = document.getElementById("cartCount");
+      const bottomCartCount = document.getElementById("bottomCartCount");
       const cartTotal = document.getElementById("cartTotal");
-      cartCount.textContent = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+      const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+      cartCount.textContent = totalItems;
+      bottomCartCount.textContent = totalItems;
 
       if (carrito.length === 0) {
-        cartItems.innerHTML = `<div class="text-center py-12"><p class="text-neutral-400 text-sm">Tu carrito está vacío</p></div>`;
+        cartItems.innerHTML = `<div class="text-center py-12"><p class="text-[#8E7871] text-sm">Tu carrito está vacío</p></div>`;
       } else {
         cartItems.innerHTML = carrito.map((item, index) => `
-          <div class="bg-white rounded-xl p-3 border border-[#EDE8DF] flex items-center gap-3">
+          <div class="bg-white rounded-xl p-3 border border-[#EEDFD7] flex items-center gap-3">
             <div class="flex-1 min-w-0">
               <p class="font-semibold text-sm truncate">${item.nombre}</p>
-              <p class="text-[10px] text-neutral-400">${item.ref}</p>
-              <p class="text-[11px] text-neutral-500">Tono: ${item.tono}</p>
+              <p class="text-[10px] text-[#8E7871]">${item.ref}</p>
+              <p class="text-[11px] text-[#6E5A54]">Tono: ${item.tono}</p>
               <p class="text-xs font-medium mt-1">$${item.precio.toFixed(2)} x ${item.cantidad} = <span class="font-semibold">$${(item.precio * item.cantidad).toFixed(2)}</span></p>
             </div>
             <div class="flex items-center gap-1">
-              <button type="button" onclick="cambiarCantidad(${index}, -1)" class="w-6 h-6 rounded-full bg-[#F7F2EA] text-xs font-bold">−</button>
+              <button type="button" onclick="cambiarCantidad(${index}, -1)" class="w-6 h-6 rounded-full bg-[#F9EEF0] text-xs font-bold cursor-pointer">−</button>
               <span class="text-xs font-medium w-5 text-center">${item.cantidad}</span>
-              <button type="button" onclick="cambiarCantidad(${index}, 1)" class="w-6 h-6 rounded-full bg-[#F7F2EA] text-xs font-bold">+</button>
+              <button type="button" onclick="cambiarCantidad(${index}, 1)" class="w-6 h-6 rounded-full bg-[#F9EEF0] text-xs font-bold cursor-pointer">+</button>
             </div>
           </div>
         `).join("");
@@ -593,6 +705,7 @@
       overlay.classList.add("hidden");
     }
     document.getElementById("cartBtn").addEventListener("click", abrirCarrito);
+    document.getElementById("bottomCartBtn").addEventListener("click", abrirCarrito);
     document.getElementById("closeCart").addEventListener("click", cerrarCarrito);
     overlay.addEventListener("click", () => {
       cerrarCarrito();
@@ -603,24 +716,24 @@
       if (carrito.length === 0) return;
       const entrega = document.getElementById("entregaSelect").value;
       const pago = document.getElementById("pagoSelect").value;
-      let mensaje = `¡Hola ${NOMBRE_TIENDA}! Quiero hacer un pedido:%0A%0A`;
+      const lineas = [`¡Hola ${NOMBRE_TIENDA}! Quiero hacer un pedido:`, ""];
       carrito.forEach(item => {
-        mensaje += `• ${item.nombre} (${item.ref}) — Tono: ${item.tono} x${item.cantidad} — $${(item.precio * item.cantidad).toFixed(2)}%0A`;
+        lineas.push(`• ${item.nombre} (${item.ref}) — Tono: ${item.tono} x${item.cantidad} — $${(item.precio * item.cantidad).toFixed(2)}`);
       });
       const total = carrito.reduce((sum, item) => sum + item.precio * item.cantidad, 0);
-      mensaje += `%0A*Total: $${total.toFixed(2)}*%0AEntrega: ${encodeURIComponent(entrega)}%0APago: ${encodeURIComponent(pago)}`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`, "_blank");
+      lineas.push("", `*Total: $${total.toFixed(2)}*`, `Entrega: ${entrega}`, `Pago: ${pago}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lineas.join("\n"))}`, "_blank");
     });
 
     function renderFAQ() {
       const container = document.getElementById("faqContainer");
       container.innerHTML = faqs.map((faq, i) => `
-        <div class="bg-white rounded-xl border border-[#EDE8DF] overflow-hidden">
-          <button type="button" class="w-full text-left px-4 py-3 text-sm font-medium flex items-center justify-between" onclick="toggleFAQ(${i})">
+        <div class="bg-white rounded-xl border border-[#EEDFD7] overflow-hidden">
+          <button type="button" class="w-full text-left px-4 py-3 text-sm font-medium flex items-center justify-between cursor-pointer" onclick="toggleFAQ(${i})">
             <span>${faq.pregunta}</span>
-            <span id="faqIcon-${i}" class="text-neutral-400">+</span>
+            <span id="faqIcon-${i}" class="text-[#B76E79] font-bold">+</span>
           </button>
-          <div id="faqContent-${i}" class="acordeon-content px-4 text-xs text-neutral-600 leading-relaxed">
+          <div id="faqContent-${i}" class="acordeon-content px-4 text-xs text-[#6E5A54] leading-relaxed">
             <p class="pb-3">${faq.respuesta}</p>
           </div>
         </div>
