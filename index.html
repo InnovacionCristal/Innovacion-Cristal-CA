@@ -32,22 +32,27 @@
     .brand-name { font-size: 1.25rem; line-height: 1.2; }
     @media (min-width: 640px) { .brand-name { font-size: 1.5rem; } }
     .agotado-img { filter: grayscale(0.7); opacity: 0.75; }
+    .foto-nitida {
+      image-rendering: auto;
+      object-fit: cover;
+      object-position: center;
+    }
   </style>
 </head>
 <body class="antialiased">
 
   <!-- HEADER -->
   <header class="sticky top-0 z-40 bg-[#FDFBF7]/95 backdrop-blur border-b border-[#EDE8DF]">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="serif brand-name font-semibold tracking-wide">Innovación Cristal C.A.</span>
         <span class="text-[10px] uppercase tracking-widest text-[#D4A373] hidden sm:inline">beauty</span>
       </div>
-      <div class="flex items-center gap-2">
-        <button data-marca="TODAS" class="filtro-marca text-xs px-3 py-1.5 rounded-full bg-[#1C1C1C] text-white">Todas</button>
-        <button data-marca="Max Glow" class="filtro-marca text-xs px-3 py-1.5 rounded-full bg-[#F7F2EA] text-neutral-700 hover:bg-[#EDE8DF]">Max Glow</button>
-        <button data-marca="Dolce Bella" class="filtro-marca text-xs px-3 py-1.5 rounded-full bg-[#F7F2EA] text-neutral-700 hover:bg-[#EDE8DF]">Dolce Bella</button>
-        <button id="cartBtn" class="relative p-2 rounded-full hover:bg-[#EDE8DF] transition ml-1">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button type="button" data-marca="TODAS" class="filtro-marca text-xs px-3 py-1.5 rounded-full bg-[#1C1C1C] text-white">Todas</button>
+        <button type="button" data-marca="Max Glow" class="filtro-marca text-xs px-3 py-1.5 rounded-full bg-[#F7F2EA] text-neutral-700 hover:bg-[#EDE8DF]">Max Glow</button>
+        <button type="button" data-marca="Dolce Bella" class="filtro-marca text-xs px-3 py-1.5 rounded-full bg-[#F7F2EA] text-neutral-700 hover:bg-[#EDE8DF]">Dolce Bella</button>
+        <button id="cartBtn" type="button" class="relative p-2 rounded-full hover:bg-[#EDE8DF] transition ml-1">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
           </svg>
@@ -60,7 +65,7 @@
   <!-- HERO -->
   <section class="relative bg-gradient-to-b from-[#FDFBF7] to-[#F7F2EA] py-12 md:py-20 px-4">
     <div class="max-w-6xl mx-auto text-center">
-      <p class="text-[11px] uppercase tracking-[0.25em] text-[#D4A373] mb-3">Catálogo Max Glow & Dolce Bella 2026 · Venezuela</p>
+      <p class="text-[11px] uppercase tracking-[0.25em] text-[#D4A373] mb-3">Catálogo Max Glow & Dolce Bella · Venezuela</p>
       <h1 class="serif text-4xl md:text-6xl font-semibold leading-tight mb-4">Tu glow,<br><span class="text-[#D4A373]">a tu manera.</span></h1>
       <p class="text-sm md:text-base text-neutral-600 max-w-md mx-auto mb-6">Productos seleccionados, tonos que enamoran y delivery el mismo día en Valencia. Enviamos a toda Venezuela.</p>
       <a href="#catalogo" class="inline-block btn-primary px-8 py-3 rounded-full text-sm font-medium tracking-wide">Ver catálogo</a>
@@ -69,11 +74,12 @@
 
   <!-- CATÁLOGO -->
   <section id="catalogo" class="max-w-6xl mx-auto px-4 py-10 md:py-16">
-    <div class="flex items-end justify-between mb-6">
+    <div class="flex flex-wrap items-end justify-between gap-2 mb-6">
       <div>
         <h2 class="serif text-2xl md:text-3xl font-semibold">Nuestros productos</h2>
-        <p id="catalogoSubtitulo" class="text-xs text-neutral-500 mt-1">Precios al público (+10% sobre mayor USD)</p>
+        <p id="catalogoSubtitulo" class="text-xs text-neutral-500 mt-1">Precios al detal en USD</p>
       </div>
+      <span id="contadorProductos" class="text-xs text-neutral-500"></span>
     </div>
 
     <div id="catalogoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -131,7 +137,7 @@
   <aside id="cartDrawer" class="cart-drawer closed fixed top-0 right-0 h-full w-full max-w-sm bg-[#FDFBF7] z-50 shadow-2xl flex flex-col">
     <div class="flex items-center justify-between p-4 border-b border-[#EDE8DF]">
       <h3 class="serif text-lg font-semibold">Tu carrito</h3>
-      <button id="closeCart" class="p-2 rounded-full hover:bg-[#EDE8DF] transition">
+      <button id="closeCart" type="button" class="p-2 rounded-full hover:bg-[#EDE8DF] transition">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
     </div>
@@ -141,7 +147,7 @@
         <span class="text-sm text-neutral-600">Total</span>
         <span id="cartTotal" class="serif text-xl font-semibold">$0.00</span>
       </div>
-      <button id="checkoutBtn" class="btn-whatsapp w-full py-3 rounded-full text-sm font-semibold flex items-center justify-center gap-2">
+      <button id="checkoutBtn" type="button" class="btn-whatsapp w-full py-3 rounded-full text-sm font-semibold flex items-center justify-center gap-2">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Finalizar pedido por WhatsApp
       </button>
@@ -153,46 +159,34 @@
     // ========== DATOS DEL NEGOCIO ==========
     const WHATSAPP_NUMBER = "584145000096";
     const NOMBRE_TIENDA = "Innovación Cristal C.A.";
-    const MARGEN_PORCENTAJE = 0.10;
+    const MARGEN_PORCENTAJE = 0.10; // Interno: no se muestra como recargo al público
     const CARPETAS_MARCA = {
       "Max Glow": "MAX-GLOW-PDF",
       "Dolce Bella": "Copy-of-DOLCE-BELLA-PDF"
     };
 
-    // ========== PRODUCTOS (193 MAX GLOW + BASE DOLCE BELLA) ==========
+    // ========== PRODUCTOS LIMPIOS (SIN LOGOS, BANNERS, RECORTES NI DUPLICADOS) ==========
     const productos = [
-      { id: "mg-001", marca: "Max Glow", nombre: "Logo Jayden", ref: "MG-001", descripcion: "Identidad visual Max Glow.", precioMayorUsd: 0, imagen: "img54.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-002", marca: "Max Glow", nombre: "Logo Bellas", ref: "MG-002", descripcion: "Identidad visual Max Glow.", precioMayorUsd: 0, imagen: "img55.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-003", marca: "Max Glow", nombre: "Bling Bling Caja", ref: "MG-003", descripcion: "Presentación en caja Bling Bling.", precioMayorUsd: 0, imagen: "img130.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-004", marca: "Max Glow", nombre: "Bling Bling Producto", ref: "MG-004", descripcion: "Producto Bling Bling Max Glow.", precioMayorUsd: 0, imagen: "img131.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-005", marca: "Max Glow", nombre: "Instant Makeup Brush Cleaner Caja", ref: "MG-005", descripcion: "Limpiador instantáneo de brochas (caja).", precioMayorUsd: 0, imagen: "img132.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-005", marca: "Max Glow", nombre: "Instant Makeup Brush Cleaner Caja", ref: "MG-005", descripcion: "Limpiador instantáneo de brochas en caja.", precioMayorUsd: 0, imagen: "img132.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-006", marca: "Max Glow", nombre: "Holiday Glam Kit", ref: "MG-006", descripcion: "Kit de temporada Holiday Glam.", precioMayorUsd: 0, imagen: "img142.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-007", marca: "Max Glow", nombre: "Christmas Ultimate Glow Kit", ref: "MG-007", descripcion: "Kit especial Christmas Ultimate Glow.", precioMayorUsd: 0, imagen: "img143.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-008", marca: "Max Glow", nombre: "Colour Sculp Duo Rubor Contorno", ref: "MG-008", descripcion: "Dúo de rubor y contorno.", precioMayorUsd: 0, imagen: "img625.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-009", marca: "Max Glow", nombre: "Banner Spray Fino Acabo Fresco", ref: "MG-009", descripcion: "Spray fijador de acabado fresco.", precioMayorUsd: 0, imagen: "img693.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-010", marca: "Max Glow", nombre: "Espejo Plegable", ref: "MG-010", descripcion: "Espejo portátil plegable.", precioMayorUsd: 0, imagen: "img803.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-011", marca: "Max Glow", nombre: "Limpiador En Balsamo Con Espatula", ref: "MG-011", descripcion: "Bálsamo limpiador con espátula.", precioMayorUsd: 0, imagen: "img2331.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-012", marca: "Max Glow", nombre: "Recorte Balsamo Limpiador A", ref: "MG-012", descripcion: "Detalle bálsamo limpiador A.", precioMayorUsd: 0, imagen: "img2334.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-013", marca: "Max Glow", nombre: "Recorte Balsamo Limpiador B", ref: "MG-013", descripcion: "Detalle bálsamo limpiador B.", precioMayorUsd: 0, imagen: "img2337.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-014", marca: "Max Glow", nombre: "Banner Papel Matificante", ref: "MG-014", descripcion: "Papel matificante control de brillo.", precioMayorUsd: 0, imagen: "img873.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-011", marca: "Max Glow", nombre: "Limpiador En Bálsamo Con Espátula", ref: "MG-011", descripcion: "Bálsamo limpiador con espátula.", precioMayorUsd: 0, imagen: "img2331.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-015", marca: "Max Glow", nombre: "Parches Miracle Estrella", ref: "MG-015", descripcion: "Parches en forma de estrella.", precioMayorUsd: 0, imagen: "img954.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-016", marca: "Max Glow", nombre: "Mascarilla Hydro Reset", ref: "MG-016", descripcion: "Mascarilla hidratante Hydro Reset.", precioMayorUsd: 0, imagen: "img955.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-017", marca: "Max Glow", nombre: "Base Natural Matte Finish Set", ref: "MG-017", descripcion: "Set base acabado mate natural.", precioMayorUsd: 0, imagen: "img1951.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-018", marca: "Max Glow", nombre: "Base Tonos 01 a 07", ref: "MG-018", descripcion: "Carta de tonos 01 a 07.", precioMayorUsd: 0, imagen: "img1954.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-019", marca: "Max Glow", nombre: "Stay It Eyebrow Gel Tubo Caja", ref: "MG-019", descripcion: "Gel de cejas en tubo con caja.", precioMayorUsd: 0, imagen: "img1978.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-020", marca: "Max Glow", nombre: "Brow Lamination Gel Cejas", ref: "MG-020", descripcion: "Gel laminador para cejas.", precioMayorUsd: 0, imagen: "img1981.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-021", marca: "Max Glow", nombre: "Recorte Balsamo Limpiador C", ref: "MG-021", descripcion: "Detalle bálsamo limpiador C.", precioMayorUsd: 0, imagen: "img2337.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-022", marca: "Max Glow", nombre: "Summer Glow Bronzer Tono A", ref: "MG-022", descripcion: "Bronzer Summer Glow tono A.", precioMayorUsd: 0, imagen: "img2137.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-023", marca: "Max Glow", nombre: "Summer Glow Bronzer Tono B", ref: "MG-023", descripcion: "Bronzer Summer Glow tono B.", precioMayorUsd: 0, imagen: "img2140.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-024", marca: "Max Glow", nombre: "Summer Glow Bronzer Tono C", ref: "MG-024", descripcion: "Bronzer Summer Glow tono C.", precioMayorUsd: 0, imagen: "img2143.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-025", marca: "Max Glow", nombre: "Portacosmeticos Vanity Rosa Fuerte", ref: "MG-025", descripcion: "Portacosméticos Vanity rosa fuerte.", precioMayorUsd: 0, imagen: "img2245.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-026", marca: "Max Glow", nombre: "Portacosmeticos Vanity Rosa Claro", ref: "MG-026", descripcion: "Portacosméticos Vanity rosa claro.", precioMayorUsd: 0, imagen: "img2248.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-027", marca: "Max Glow", nombre: "Recorte Balsamo Limpiador D", ref: "MG-027", descripcion: "Detalle bálsamo limpiador D.", precioMayorUsd: 0, imagen: "img2325.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-028", marca: "Max Glow", nombre: "Recorte Balsamo Limpiador E", ref: "MG-028", descripcion: "Detalle bálsamo limpiador E.", precioMayorUsd: 0, imagen: "img2328.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-029", marca: "Max Glow", nombre: "Limpiador En Balsamo Duplicado A", ref: "MG-029", descripcion: "Bálsamo limpiador variante A.", precioMayorUsd: 0, imagen: "img2331.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-030", marca: "Max Glow", nombre: "Recorte Balsamo Limpiador Duplicado B", ref: "MG-030", descripcion: "Bálsamo limpiador variante B.", precioMayorUsd: 0, imagen: "img2334.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-025", marca: "Max Glow", nombre: "Portacosméticos Vanity Rosa Fuerte", ref: "MG-025", descripcion: "Portacosméticos Vanity rosa fuerte.", precioMayorUsd: 0, imagen: "img2245.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-026", marca: "Max Glow", nombre: "Portacosméticos Vanity Rosa Claro", ref: "MG-026", descripcion: "Portacosméticos Vanity rosa claro.", precioMayorUsd: 0, imagen: "img2248.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-031", marca: "Max Glow", nombre: "Long Stay Matte Color Labial", ref: "MG-031", descripcion: "Labial líquido mate de larga duración.", precioMayorUsd: 0, imagen: "img2450.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-032", marca: "Max Glow", nombre: "Limpiador En Balsamo Con Espatula C", ref: "MG-032", descripcion: "Bálsamo limpiador con espátula C.", precioMayorUsd: 0, imagen: "img2340.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-033", marca: "Max Glow", nombre: "Pore Minimizer Primer Tubo", ref: "MG-033", descripcion: "Primer minimizador de poros.", precioMayorUsd: 0, imagen: "img2343.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-034", marca: "Max Glow", nombre: "Cheek It Paleta Rubores A", ref: "MG-034", descripcion: "Paleta de rubores Cheek It A.", precioMayorUsd: 0, imagen: "img2384.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-035", marca: "Max Glow", nombre: "Cheek It Paleta Rubores B", ref: "MG-035", descripcion: "Paleta de rubores Cheek It B.", precioMayorUsd: 0, imagen: "img2387.jpg", tonos: ["Único"], agotado: false },
@@ -202,26 +196,20 @@
       { id: "mg-039", marca: "Max Glow", nombre: "Hydrating Lip Oil Tono 02", ref: "MG-039", descripcion: "Aceite labial hidratante tono 02.", precioMayorUsd: 0, imagen: "img2429.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-040", marca: "Max Glow", nombre: "Hydrating Lip Oil Tono 03", ref: "MG-040", descripcion: "Aceite labial hidratante tono 03.", precioMayorUsd: 0, imagen: "img2432.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-041", marca: "Max Glow", nombre: "Creamy Blush Abierto", ref: "MG-041", descripcion: "Rubor cremoso formato abierto.", precioMayorUsd: 0, imagen: "img2561.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-042", marca: "Max Glow", nombre: "Soothing Lip Oil Y Tonos 01 a 06", ref: "MG-042", descripcion: "Lip oil calmante tonos 01 a 06.", precioMayorUsd: 0, imagen: "img2485.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-043", marca: "Max Glow", nombre: "Glossy Mood Lips Tono Coral A", ref: "MG-043", descripcion: "Glossy Mood tono coral A.", precioMayorUsd: 0, imagen: "img2494.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-044", marca: "Max Glow", nombre: "Glossy Mood Lips Tono Coral B", ref: "MG-044", descripcion: "Glossy Mood tono coral B.", precioMayorUsd: 0, imagen: "img2497.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-045", marca: "Max Glow", nombre: "Glossy Mood Lips Tono Rosa A", ref: "MG-045", descripcion: "Glossy Mood tono rosa A.", precioMayorUsd: 0, imagen: "img2500.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-046", marca: "Max Glow", nombre: "Glossy Mood Lips Tono Rosa B", ref: "MG-046", descripcion: "Glossy Mood tono rosa B.", precioMayorUsd: 0, imagen: "img2503.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-042", marca: "Max Glow", nombre: "Soothing Lip Oil Tonos 01 a 06", ref: "MG-042", descripcion: "Lip oil calmante tonos 01 a 06.", precioMayorUsd: 0, imagen: "img2485.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-043", marca: "Max Glow", nombre: "Glossy Mood Lips Coral A", ref: "MG-043", descripcion: "Glossy Mood tono coral A.", precioMayorUsd: 0, imagen: "img2494.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-044", marca: "Max Glow", nombre: "Glossy Mood Lips Coral B", ref: "MG-044", descripcion: "Glossy Mood tono coral B.", precioMayorUsd: 0, imagen: "img2497.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-045", marca: "Max Glow", nombre: "Glossy Mood Lips Rosa A", ref: "MG-045", descripcion: "Glossy Mood tono rosa A.", precioMayorUsd: 0, imagen: "img2500.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-046", marca: "Max Glow", nombre: "Glossy Mood Lips Rosa B", ref: "MG-046", descripcion: "Glossy Mood tono rosa B.", precioMayorUsd: 0, imagen: "img2503.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-047", marca: "Max Glow", nombre: "Dual Blush Cream Powder A", ref: "MG-047", descripcion: "Rubor dúo crema y polvo A.", precioMayorUsd: 0, imagen: "img2545.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-048", marca: "Max Glow", nombre: "Dual Blush Cream Powder B", ref: "MG-048", descripcion: "Rubor dúo crema y polvo B.", precioMayorUsd: 0, imagen: "img2548.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-049", marca: "Max Glow", nombre: "Dual Blush Cream Powder C", ref: "MG-049", descripcion: "Rubor dúo crema y polvo C.", precioMayorUsd: 0, imagen: "img2555.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-050", marca: "Max Glow", nombre: "Creamy Blush Cerrado", ref: "MG-050", descripcion: "Rubor cremoso cerrado.", precioMayorUsd: 0, imagen: "img2558.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-051", marca: "Max Glow", nombre: "Lipgloss Hydra Con Textura", ref: "MG-051", descripcion: "Brillo labial hidratante con textura.", precioMayorUsd: 0, imagen: "img2802.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-052", marca: "Max Glow", nombre: "Creamy Blush Abierto Angulo A", ref: "MG-052", descripcion: "Rubor cremoso ángulo A.", precioMayorUsd: 0, imagen: "img2564.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-053", marca: "Max Glow", nombre: "Creamy Blush Abierto Angulo B", ref: "MG-053", descripcion: "Rubor cremoso ángulo B.", precioMayorUsd: 0, imagen: "img2567.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-054", marca: "Max Glow", nombre: "Creamy Blush Abierto Angulo C", ref: "MG-054", descripcion: "Rubor cremoso ángulo C.", precioMayorUsd: 0, imagen: "img2570.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-055", marca: "Max Glow", nombre: "Cheek Color Liquid Blush Caja", ref: "MG-055", descripcion: "Rubor líquido en caja.", precioMayorUsd: 0, imagen: "img2652.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-056", marca: "Max Glow", nombre: "Cheek Color Liquid Blush Envase", ref: "MG-056", descripcion: "Rubor líquido en envase.", precioMayorUsd: 0, imagen: "img2655.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-057", marca: "Max Glow", nombre: "Cheek Color Liquid Blush Aplicador", ref: "MG-057", descripcion: "Aplicador rubor líquido.", precioMayorUsd: 0, imagen: "img2658.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-058", marca: "Max Glow", nombre: "Cheek Stick Rubor Barra Tonos", ref: "MG-058", descripcion: "Rubor en barra tonos.", precioMayorUsd: 0, imagen: "img2661.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-059", marca: "Max Glow", nombre: "Cheek Stick Rubor Barra Detalle", ref: "MG-059", descripcion: "Rubor en barra detalle.", precioMayorUsd: 0, imagen: "img2664.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-060", marca: "Max Glow", nombre: "Beauty Glow Lipbalm Llavero", ref: "MG-060", descripcion: "Bálsamo labial tipo llavero.", precioMayorUsd: 0, imagen: "img2773.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-061", marca: "Max Glow", nombre: "Spiral Gloss Recorte Superior A", ref: "MG-061", descripcion: "Spiral Gloss detalle A.", precioMayorUsd: 0, imagen: "img2968.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-062", marca: "Max Glow", nombre: "Shiny Gloss Set 6 Tonos", ref: "MG-062", descripcion: "Set Shiny Gloss 6 tonos.", precioMayorUsd: 0, imagen: "img2866.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-063", marca: "Max Glow", nombre: "Take Me Lipgloss Tono A", ref: "MG-063", descripcion: "Take Me Lipgloss tono A.", precioMayorUsd: 0, imagen: "img2893.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-064", marca: "Max Glow", nombre: "Take Me Lipgloss Tono B", ref: "MG-064", descripcion: "Take Me Lipgloss tono B.", precioMayorUsd: 0, imagen: "img2896.jpg", tonos: ["Único"], agotado: false },
@@ -229,131 +217,59 @@
       { id: "mg-066", marca: "Max Glow", nombre: "Take Me Lipgloss Tono D", ref: "MG-066", descripcion: "Take Me Lipgloss tono D.", precioMayorUsd: 0, imagen: "img2902.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-067", marca: "Max Glow", nombre: "Take Me Lipgloss Tono E", ref: "MG-067", descripcion: "Take Me Lipgloss tono E.", precioMayorUsd: 0, imagen: "img2905.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-068", marca: "Max Glow", nombre: "Take Me Lipgloss Tono F", ref: "MG-068", descripcion: "Take Me Lipgloss tono F.", precioMayorUsd: 0, imagen: "img2908.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-069", marca: "Max Glow", nombre: "Spiral Gloss Recorte Superior B", ref: "MG-069", descripcion: "Spiral Gloss detalle B.", precioMayorUsd: 0, imagen: "img2962.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-070", marca: "Max Glow", nombre: "Spiral Gloss Recorte Cuerpo", ref: "MG-070", descripcion: "Spiral Gloss cuerpo.", precioMayorUsd: 0, imagen: "img2965.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-071", marca: "Max Glow", nombre: "Lip Oil Recorte Tapa Rosa Claro", ref: "MG-071", descripcion: "Lip oil tapa rosa claro.", precioMayorUsd: 0, imagen: "img2998.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-072", marca: "Max Glow", nombre: "Spiral Gloss Recorte Cuerpo Durazno", ref: "MG-072", descripcion: "Spiral Gloss durazno.", precioMayorUsd: 0, imagen: "img2971.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-073", marca: "Max Glow", nombre: "Spiral Gloss Recorte Tapa A", ref: "MG-073", descripcion: "Spiral Gloss tapa A.", precioMayorUsd: 0, imagen: "img2974.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-074", marca: "Max Glow", nombre: "Spiral Gloss Recorte Cuerpo Rosa A", ref: "MG-074", descripcion: "Spiral Gloss rosa A.", precioMayorUsd: 0, imagen: "img2977.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-075", marca: "Max Glow", nombre: "Spiral Gloss Recorte Tapa B", ref: "MG-075", descripcion: "Spiral Gloss tapa B.", precioMayorUsd: 0, imagen: "img2980.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-076", marca: "Max Glow", nombre: "Spiral Gloss Recorte Cuerpo Rosa B", ref: "MG-076", descripcion: "Spiral Gloss rosa B.", precioMayorUsd: 0, imagen: "img2983.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-077", marca: "Max Glow", nombre: "Lip Oil Recorte Tapa Fucsia", ref: "MG-077", descripcion: "Lip oil tapa fucsia.", precioMayorUsd: 0, imagen: "img2986.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-078", marca: "Max Glow", nombre: "Fruity Lip Oil Pitahaya Recorte", ref: "MG-078", descripcion: "Fruity Lip Oil pitahaya.", precioMayorUsd: 0, imagen: "img2989.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-079", marca: "Max Glow", nombre: "Fruity Lip Oil Durazno Tapa", ref: "MG-079", descripcion: "Fruity Lip Oil durazno tapa.", precioMayorUsd: 0, imagen: "img2992.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-080", marca: "Max Glow", nombre: "Fruity Lip Oil Durazno Cuerpo", ref: "MG-080", descripcion: "Fruity Lip Oil durazno cuerpo.", precioMayorUsd: 0, imagen: "img2995.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-081", marca: "Max Glow", nombre: "Setting It Loose Powder Polvo Suelto", ref: "MG-081", descripcion: "Polvo suelto fijador.", precioMayorUsd: 0, imagen: "img3145.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-082", marca: "Max Glow", nombre: "Fruity Lip Oil Frambuesa Recorte", ref: "MG-082", descripcion: "Fruity Lip Oil frambuesa.", precioMayorUsd: 0, imagen: "img3001.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-083", marca: "Max Glow", nombre: "Fruity Lip Oil Pina Tapa", ref: "MG-083", descripcion: "Fruity Lip Oil piña tapa.", precioMayorUsd: 0, imagen: "img3004.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-084", marca: "Max Glow", nombre: "Fruity Lip Oil Pina Cuerpo", ref: "MG-084", descripcion: "Fruity Lip Oil piña cuerpo.", precioMayorUsd: 0, imagen: "img3007.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-085", marca: "Max Glow", nombre: "Classic Lips Matte Lipstick Caja", ref: "MG-085", descripcion: "Labial mate en caja.", precioMayorUsd: 0, imagen: "img3094.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-086", marca: "Max Glow", nombre: "Classic Lips Matte Lipstick Abierto", ref: "MG-086", descripcion: "Labial mate abierto.", precioMayorUsd: 0, imagen: "img3097.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-087", marca: "Max Glow", nombre: "Classic Lips Tonos Set 6", ref: "MG-087", descripcion: "Set 6 tonos Classic Lips.", precioMayorUsd: 0, imagen: "img3100.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-088", marca: "Max Glow", nombre: "Cheek It Blush Powder Caja Y Envase", ref: "MG-088", descripcion: "Rubor compacto caja y envase.", precioMayorUsd: 0, imagen: "img3103.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-088", marca: "Max Glow", nombre: "Cheek It Blush Powder Caja y Envase", ref: "MG-088", descripcion: "Rubor compacto caja y envase.", precioMayorUsd: 0, imagen: "img3103.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-089", marca: "Max Glow", nombre: "Matte Compact Powder Polvo", ref: "MG-089", descripcion: "Polvo compacto mate.", precioMayorUsd: 0, imagen: "img3139.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-090", marca: "Max Glow", nombre: "Polvo Tonos 01 a 07 Carta", ref: "MG-090", descripcion: "Carta de tonos 01 a 07.", precioMayorUsd: 0, imagen: "img3142.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-091", marca: "Max Glow", nombre: "Colour Sculpt Recorte Superior", ref: "MG-091", descripcion: "Colour Sculpt detalle.", precioMayorUsd: 0, imagen: "img3200.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-092", marca: "Max Glow", nombre: "Textura Polvo Durazno A", ref: "MG-092", descripcion: "Textura polvo durazno A.", precioMayorUsd: 0, imagen: "img3148.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-093", marca: "Max Glow", nombre: "Textura Polvo Claro", ref: "MG-093", descripcion: "Textura polvo claro.", precioMayorUsd: 0, imagen: "img3151.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-094", marca: "Max Glow", nombre: "Polvo Tono 08 Natural", ref: "MG-094", descripcion: "Polvo tono 08 natural.", precioMayorUsd: 0, imagen: "img3154.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-095", marca: "Max Glow", nombre: "Textura Polvo Durazno B", ref: "MG-095", descripcion: "Textura polvo durazno B.", precioMayorUsd: 0, imagen: "img3163.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-096", marca: "Max Glow", nombre: "Cheek Color Liquid Blush Tono Rosa", ref: "MG-096", descripcion: "Rubor líquido tono rosa.", precioMayorUsd: 0, imagen: "img3177.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-096", marca: "Max Glow", nombre: "Cheek Color Liquid Blush Rosa", ref: "MG-096", descripcion: "Rubor líquido tono rosa.", precioMayorUsd: 0, imagen: "img3177.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-097", marca: "Max Glow", nombre: "Colour Sculpt Duo Tono A", ref: "MG-097", descripcion: "Colour Sculpt dúo A.", precioMayorUsd: 0, imagen: "img3188.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-098", marca: "Max Glow", nombre: "Colour Sculpt Recorte Cuerpo A", ref: "MG-098", descripcion: "Colour Sculpt cuerpo A.", precioMayorUsd: 0, imagen: "img3191.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-099", marca: "Max Glow", nombre: "Colour Sculpt Duo Tono B", ref: "MG-099", descripcion: "Colour Sculpt dúo B.", precioMayorUsd: 0, imagen: "img3194.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-100", marca: "Max Glow", nombre: "Colour Sculpt Recorte Cuerpo B", ref: "MG-100", descripcion: "Colour Sculpt cuerpo B.", precioMayorUsd: 0, imagen: "img3197.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-101", marca: "Max Glow", nombre: "Well Defined Delineador Punta A", ref: "MG-101", descripcion: "Delineador punta A.", precioMayorUsd: 0, imagen: "img3272.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-102", marca: "Max Glow", nombre: "Colour Sculpt Duo Tono C", ref: "MG-102", descripcion: "Colour Sculpt dúo C.", precioMayorUsd: 0, imagen: "img3203.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-103", marca: "Max Glow", nombre: "Franja Rosa Vacia A", ref: "MG-103", descripcion: "Referencia visual A.", precioMayorUsd: 0, imagen: "img3208.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-104", marca: "Max Glow", nombre: "Franja Rosa Clara B", ref: "MG-104", descripcion: "Referencia visual B.", precioMayorUsd: 0, imagen: "img3211.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-105", marca: "Max Glow", nombre: "Franja Rosa C", ref: "MG-105", descripcion: "Referencia visual C.", precioMayorUsd: 0, imagen: "img3214.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-106", marca: "Max Glow", nombre: "Well Defined Liquid Eyeliner Caja", ref: "MG-106", descripcion: "Delineador líquido en caja.", precioMayorUsd: 0, imagen: "img3255.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-107", marca: "Max Glow", nombre: "Well Defined Liquid Eyeliner Cerrado", ref: "MG-107", descripcion: "Delineador líquido cerrado.", precioMayorUsd: 0, imagen: "img3258.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-108", marca: "Max Glow", nombre: "Real Volume Mascara Cerrada", ref: "MG-108", descripcion: "Máscara de pestañas cerrada.", precioMayorUsd: 0, imagen: "img3261.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-109", marca: "Max Glow", nombre: "Real Volume Mascara Cepillo Abierto", ref: "MG-109", descripcion: "Máscara con cepillo abierto.", precioMayorUsd: 0, imagen: "img3264.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-110", marca: "Max Glow", nombre: "Well Defined Delineador Punta B", ref: "MG-110", descripcion: "Delineador punta B.", precioMayorUsd: 0, imagen: "img3267.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-111", marca: "Max Glow", nombre: "Bling Bling Baked Highlighting Foto Mano", ref: "MG-111", descripcion: "Iluminador horneado en mano.", precioMayorUsd: 0, imagen: "img3417.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-112", marca: "Max Glow", nombre: "Set Lip Gloss Blush Cream Corazon", ref: "MG-112", descripcion: "Set lip gloss y rubor corazón.", precioMayorUsd: 0, imagen: "img3304.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-111", marca: "Max Glow", nombre: "Bling Bling Baked Highlighting", ref: "MG-111", descripcion: "Iluminador horneado.", precioMayorUsd: 0, imagen: "img3417.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-112", marca: "Max Glow", nombre: "Set Lip Gloss Blush Cream Corazón", ref: "MG-112", descripcion: "Set lip gloss y rubor corazón.", precioMayorUsd: 0, imagen: "img3304.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-113", marca: "Max Glow", nombre: "Parches Hydrogel Ojos", ref: "MG-113", descripcion: "Parches de hidrogel para ojos.", precioMayorUsd: 0, imagen: "img3307.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-114", marca: "Max Glow", nombre: "Matte Liquid Lipstick", ref: "MG-114", descripcion: "Labial líquido mate.", precioMayorUsd: 0, imagen: "img3361.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-115", marca: "Max Glow", nombre: "About Setting Spray Caja", ref: "MG-115", descripcion: "Spray fijador en caja.", precioMayorUsd: 0, imagen: "img3391.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-116", marca: "Max Glow", nombre: "About Setting Spray Envase", ref: "MG-116", descripcion: "Spray fijador en envase.", precioMayorUsd: 0, imagen: "img3394.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-117", marca: "Max Glow", nombre: "Bling Bling Iluminador Abierto A", ref: "MG-117", descripcion: "Iluminador Bling Bling A.", precioMayorUsd: 0, imagen: "img3399.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-118", marca: "Max Glow", nombre: "Bling Bling Iluminador Abierto B", ref: "MG-118", descripcion: "Iluminador Bling Bling B.", precioMayorUsd: 0, imagen: "img3402.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-119", marca: "Max Glow", nombre: "Bling Bling Iluminador Abierto C", ref: "MG-119", descripcion: "Iluminador Bling Bling C.", precioMayorUsd: 0, imagen: "img3405.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-120", marca: "Max Glow", nombre: "Bling Bling Iluminador Cerrado", ref: "MG-120", descripcion: "Iluminador Bling Bling cerrado.", precioMayorUsd: 0, imagen: "img3408.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-121", marca: "Max Glow", nombre: "Juicy Color Tapa Superior", ref: "MG-121", descripcion: "Juicy Color tapa superior.", precioMayorUsd: 0, imagen: "img3535.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-122", marca: "Max Glow", nombre: "Drops Tint Goteros Set 6", ref: "MG-122", descripcion: "Set 6 goteros Drops Tint.", precioMayorUsd: 0, imagen: "img3458.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-123", marca: "Max Glow", nombre: "Drops Tint Frascos Set 6", ref: "MG-123", descripcion: "Set 6 frascos Drops Tint.", precioMayorUsd: 0, imagen: "img3461.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-124", marca: "Max Glow", nombre: "Jelly Lip Tint Triangular", ref: "MG-124", descripcion: "Tinta labial triangular.", precioMayorUsd: 0, imagen: "img3476.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-125", marca: "Max Glow", nombre: "Water Glow Tonos Set 5", ref: "MG-125", descripcion: "Set 5 tonos Water Glow.", precioMayorUsd: 0, imagen: "img3517.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-126", marca: "Max Glow", nombre: "Water Glow Duo Tonos", ref: "MG-126", descripcion: "Dúo tonos Water Glow.", precioMayorUsd: 0, imagen: "img3520.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-127", marca: "Max Glow", nombre: "Juicy Color Tapa Y Logo", ref: "MG-127", descripcion: "Juicy Color tapa y logo.", precioMayorUsd: 0, imagen: "img3523.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-128", marca: "Max Glow", nombre: "Juicy Color Cuerpo A", ref: "MG-128", descripcion: "Juicy Color cuerpo A.", precioMayorUsd: 0, imagen: "img3526.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-129", marca: "Max Glow", nombre: "Juicy Color Tapa B", ref: "MG-129", descripcion: "Juicy Color tapa B.", precioMayorUsd: 0, imagen: "img3529.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-130", marca: "Max Glow", nombre: "Juicy Color Cuerpo B", ref: "MG-130", descripcion: "Juicy Color cuerpo B.", precioMayorUsd: 0, imagen: "img3532.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-131", marca: "Max Glow", nombre: "Matte Lips Liquid Tapa Y Logo", ref: "MG-131", descripcion: "Labial líquido tapa y logo.", precioMayorUsd: 0, imagen: "img3617.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-132", marca: "Max Glow", nombre: "Juicy Color Cuerpo C", ref: "MG-132", descripcion: "Juicy Color cuerpo C.", precioMayorUsd: 0, imagen: "img3538.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-133", marca: "Max Glow", nombre: "Juicy Color Tapa C", ref: "MG-133", descripcion: "Juicy Color tapa C.", precioMayorUsd: 0, imagen: "img3541.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-134", marca: "Max Glow", nombre: "Juicy Color Cuerpo D", ref: "MG-134", descripcion: "Juicy Color cuerpo D.", precioMayorUsd: 0, imagen: "img3544.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-135", marca: "Max Glow", nombre: "Juicy Color Tapa D", ref: "MG-135", descripcion: "Juicy Color tapa D.", precioMayorUsd: 0, imagen: "img3547.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-136", marca: "Max Glow", nombre: "Juicy Color Cuerpo E", ref: "MG-136", descripcion: "Juicy Color cuerpo E.", precioMayorUsd: 0, imagen: "img3550.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-137", marca: "Max Glow", nombre: "Juicy Color Tapa E", ref: "MG-137", descripcion: "Juicy Color tapa E.", precioMayorUsd: 0, imagen: "img3553.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-138", marca: "Max Glow", nombre: "Juicy Color Cuerpo F", ref: "MG-138", descripcion: "Juicy Color cuerpo F.", precioMayorUsd: 0, imagen: "img3556.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-139", marca: "Max Glow", nombre: "Matte Lips Liquid Tapa Roja", ref: "MG-139", descripcion: "Labial líquido tapa roja.", precioMayorUsd: 0, imagen: "img3611.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-140", marca: "Max Glow", nombre: "Matte Lips Liquid Cuerpo Rojo", ref: "MG-140", descripcion: "Labial líquido cuerpo rojo.", precioMayorUsd: 0, imagen: "img3614.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-141", marca: "Max Glow", nombre: "Matte Mood Liquid Lipcolor Rojo", ref: "MG-141", descripcion: "Matte Mood rojo.", precioMayorUsd: 0, imagen: "img3647.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-142", marca: "Max Glow", nombre: "Matte Lips Liquid Rosa A", ref: "MG-142", descripcion: "Labial líquido rosa A.", precioMayorUsd: 0, imagen: "img3620.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-143", marca: "Max Glow", nombre: "Matte Lips Liquid Tapa Durazno A", ref: "MG-143", descripcion: "Labial líquido durazno A.", precioMayorUsd: 0, imagen: "img3623.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-144", marca: "Max Glow", nombre: "Matte Lips Liquid Rosa B", ref: "MG-144", descripcion: "Labial líquido rosa B.", precioMayorUsd: 0, imagen: "img3626.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-145", marca: "Max Glow", nombre: "Matte Lips Liquid Tapa Durazno B", ref: "MG-145", descripcion: "Labial líquido durazno B.", precioMayorUsd: 0, imagen: "img3629.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-146", marca: "Max Glow", nombre: "Matte Lips Liquid Rosa C", ref: "MG-146", descripcion: "Labial líquido rosa C.", precioMayorUsd: 0, imagen: "img3632.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-147", marca: "Max Glow", nombre: "Matte Mood Liquid Lipcolor Vino", ref: "MG-147", descripcion: "Matte Mood vino.", precioMayorUsd: 0, imagen: "img3635.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-148", marca: "Max Glow", nombre: "Matte Mood Liquid Lipcolor Coral", ref: "MG-148", descripcion: "Matte Mood coral.", precioMayorUsd: 0, imagen: "img3638.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-149", marca: "Max Glow", nombre: "Matte Mood Liquid Lipcolor Naranja A", ref: "MG-149", descripcion: "Matte Mood naranja A.", precioMayorUsd: 0, imagen: "img3641.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-150", marca: "Max Glow", nombre: "Matte Mood Liquid Lipcolor Naranja B", ref: "MG-150", descripcion: "Matte Mood naranja B.", precioMayorUsd: 0, imagen: "img3644.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-151", marca: "Max Glow", nombre: "Long Effect Mascara Texto Lateral", ref: "MG-151", descripcion: "Máscara efecto largo.", precioMayorUsd: 0, imagen: "img3763.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-152", marca: "Max Glow", nombre: "Toallitas Desmaquillantes", ref: "MG-152", descripcion: "Toallitas desmaquillantes.", precioMayorUsd: 0, imagen: "img3670.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-153", marca: "Max Glow", nombre: "Agua Micelar 200ml", ref: "MG-153", descripcion: "Agua micelar 200 ml.", precioMayorUsd: 0, imagen: "img3695.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-154", marca: "Max Glow", nombre: "Butter Lip Balm Tono A", ref: "MG-154", descripcion: "Butter Lip Balm tono A.", precioMayorUsd: 0, imagen: "img3715.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-155", marca: "Max Glow", nombre: "Butter Lip Balm Tono B", ref: "MG-155", descripcion: "Butter Lip Balm tono B.", precioMayorUsd: 0, imagen: "img3718.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-156", marca: "Max Glow", nombre: "Butter Lip Balm Tono C", ref: "MG-156", descripcion: "Butter Lip Balm tono C.", precioMayorUsd: 0, imagen: "img3721.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-157", marca: "Max Glow", nombre: "Butter Lip Balm Tono D", ref: "MG-157", descripcion: "Butter Lip Balm tono D.", precioMayorUsd: 0, imagen: "img3724.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-158", marca: "Max Glow", nombre: "Long Effect Mascara Cepillo", ref: "MG-158", descripcion: "Cepillo máscara efecto largo.", precioMayorUsd: 0, imagen: "img3754.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-159", marca: "Max Glow", nombre: "Long Effect Mascara Base Logo", ref: "MG-159", descripcion: "Base máscara efecto largo.", precioMayorUsd: 0, imagen: "img3757.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-160", marca: "Max Glow", nombre: "Long Effect Mascara Caja Y Envase", ref: "MG-160", descripcion: "Máscara caja y envase.", precioMayorUsd: 0, imagen: "img3760.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-161", marca: "Max Glow", nombre: "Cover Concealer Corrector Tono Claro", ref: "MG-161", descripcion: "Corrector tono claro.", precioMayorUsd: 0, imagen: "img3831.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-162", marca: "Max Glow", nombre: "Drama Lash Cepillo A", ref: "MG-162", descripcion: "Drama Lash cepillo A.", precioMayorUsd: 0, imagen: "img3766.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-163", marca: "Max Glow", nombre: "Drama Lash Cepillo B", ref: "MG-163", descripcion: "Drama Lash cepillo B.", precioMayorUsd: 0, imagen: "img3769.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-164", marca: "Max Glow", nombre: "Franja Vacia Gris Claro", ref: "MG-164", descripcion: "Referencia gris claro.", precioMayorUsd: 0, imagen: "img3772.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-165", marca: "Max Glow", nombre: "Drama Lash Mascara Caja Y Envase", ref: "MG-165", descripcion: "Drama Lash caja y envase.", precioMayorUsd: 0, imagen: "img3775.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-166", marca: "Max Glow", nombre: "Franja Degradado Rosa Gris", ref: "MG-166", descripcion: "Referencia degradado.", precioMayorUsd: 0, imagen: "img3780.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-167", marca: "Max Glow", nombre: "Brow Style Gel Caja Envase Y Cepillo", ref: "MG-167", descripcion: "Brow Style Gel completo.", precioMayorUsd: 0, imagen: "img3797.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-168", marca: "Max Glow", nombre: "Design Brow Recorte Esquina", ref: "MG-168", descripcion: "Design Brow detalle.", precioMayorUsd: 0, imagen: "img3800.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-160", marca: "Max Glow", nombre: "Long Effect Mascara Caja y Envase", ref: "MG-160", descripcion: "Máscara caja y envase.", precioMayorUsd: 0, imagen: "img3760.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-161", marca: "Max Glow", nombre: "Cover Concealer Corrector Claro", ref: "MG-161", descripcion: "Corrector tono claro.", precioMayorUsd: 0, imagen: "img3831.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-165", marca: "Max Glow", nombre: "Drama Lash Mascara Caja y Envase", ref: "MG-165", descripcion: "Drama Lash caja y envase.", precioMayorUsd: 0, imagen: "img3775.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-167", marca: "Max Glow", nombre: "Brow Style Gel Completo", ref: "MG-167", descripcion: "Brow Style Gel caja, envase y cepillo.", precioMayorUsd: 0, imagen: "img3797.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-169", marca: "Max Glow", nombre: "Design Brow Paleta 4 Tonos", ref: "MG-169", descripcion: "Paleta de cejas 4 tonos.", precioMayorUsd: 0, imagen: "img3803.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-170", marca: "Max Glow", nombre: "Cover Concealer Corrector Tono Medio", ref: "MG-170", descripcion: "Corrector tono medio.", precioMayorUsd: 0, imagen: "img3828.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-171", marca: "Max Glow", nombre: "Brocha Doble Contour Y Powder", ref: "MG-171", descripcion: "Brocha doble contorno y polvo.", precioMayorUsd: 0, imagen: "img3987.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-172", marca: "Max Glow", nombre: "Cover Concealer Corrector Tono A", ref: "MG-172", descripcion: "Corrector tono A.", precioMayorUsd: 0, imagen: "img3834.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-173", marca: "Max Glow", nombre: "Cover Concealer Corrector Tono B", ref: "MG-173", descripcion: "Corrector tono B.", precioMayorUsd: 0, imagen: "img3837.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-174", marca: "Max Glow", nombre: "Cover Concealer Corrector Tono C", ref: "MG-174", descripcion: "Corrector tono C.", precioMayorUsd: 0, imagen: "img3840.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-175", marca: "Max Glow", nombre: "Cover Concealer Corrector Tono D", ref: "MG-175", descripcion: "Corrector tono D.", precioMayorUsd: 0, imagen: "img3843.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-176", marca: "Max Glow", nombre: "Oil Control Paper Te Verde Portada", ref: "MG-176", descripcion: "Papel té verde portada.", precioMayorUsd: 0, imagen: "img3851.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-177", marca: "Max Glow", nombre: "Oil Control Paper Te Verde Abierto", ref: "MG-177", descripcion: "Papel té verde abierto.", precioMayorUsd: 0, imagen: "img3854.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-170", marca: "Max Glow", nombre: "Cover Concealer Corrector Medio", ref: "MG-170", descripcion: "Corrector tono medio.", precioMayorUsd: 0, imagen: "img3828.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-171", marca: "Max Glow", nombre: "Brocha Doble Contour y Powder", ref: "MG-171", descripcion: "Brocha doble contorno y polvo.", precioMayorUsd: 0, imagen: "img3987.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-176", marca: "Max Glow", nombre: "Oil Control Paper Té Verde", ref: "MG-176", descripcion: "Papel matificante de té verde.", precioMayorUsd: 0, imagen: "img3851.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-178", marca: "Max Glow", nombre: "Set Brochas Rosa 6 Piezas", ref: "MG-178", descripcion: "Set 6 brochas rosa.", precioMayorUsd: 0, imagen: "img3921.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-179", marca: "Max Glow", nombre: "Brocha Doble Cejas Y Spoolie", ref: "MG-179", descripcion: "Brocha doble cejas y spoolie.", precioMayorUsd: 0, imagen: "img3939.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-179", marca: "Max Glow", nombre: "Brocha Doble Cejas y Spoolie", ref: "MG-179", descripcion: "Brocha doble cejas y spoolie.", precioMayorUsd: 0, imagen: "img3939.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-180", marca: "Max Glow", nombre: "Brocha Plana Base", ref: "MG-180", descripcion: "Brocha plana para base.", precioMayorUsd: 0, imagen: "img3975.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-181", marca: "Max Glow", nombre: "Stunning Eyes Paleta 16 Colores", ref: "MG-181", descripcion: "Paleta 16 colores.", precioMayorUsd: 0, imagen: "img4841.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-182", marca: "Max Glow", nombre: "Brocha Doble Angled Fan Y Blending", ref: "MG-182", descripcion: "Brocha doble abanico y difuminar.", precioMayorUsd: 0, imagen: "img4023.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-183", marca: "Max Glow", nombre: "Brocha Doble Cejas Y Spoolie", ref: "MG-183", descripcion: "Brocha doble cejas y spoolie.", precioMayorUsd: 0, imagen: "img4026.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-184", marca: "Max Glow", nombre: "Brow Shape Lapiz Cerrado", ref: "MG-184", descripcion: "Lápiz de cejas cerrado.", precioMayorUsd: 0, imagen: "img4516.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-185", marca: "Max Glow", nombre: "Brow Shape Lapiz Abierto", ref: "MG-185", descripcion: "Lápiz de cejas abierto.", precioMayorUsd: 0, imagen: "img4519.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-186", marca: "Max Glow", nombre: "Brow Shape Lapiz Spoolie", ref: "MG-186", descripcion: "Lápiz de cejas spoolie.", precioMayorUsd: 0, imagen: "img4522.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-182", marca: "Max Glow", nombre: "Brocha Doble Angled Fan y Blending", ref: "MG-182", descripcion: "Brocha doble abanico y difuminar.", precioMayorUsd: 0, imagen: "img4023.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-184", marca: "Max Glow", nombre: "Brow Shape Lápiz Cerrado", ref: "MG-184", descripcion: "Lápiz de cejas cerrado.", precioMayorUsd: 0, imagen: "img4516.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-185", marca: "Max Glow", nombre: "Brow Shape Lápiz Abierto", ref: "MG-185", descripcion: "Lápiz de cejas abierto.", precioMayorUsd: 0, imagen: "img4519.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-187", marca: "Max Glow", nombre: "Ombre Blush Powder Coral Rosado", ref: "MG-187", descripcion: "Rubor Ombre coral rosado.", precioMayorUsd: 0, imagen: "img4530.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-188", marca: "Max Glow", nombre: "Ombre Blush Powder Durazno", ref: "MG-188", descripcion: "Rubor Ombre durazno.", precioMayorUsd: 0, imagen: "img4533.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-189", marca: "Max Glow", nombre: "Ombre Blush Powder Malva", ref: "MG-189", descripcion: "Rubor Ombre malva.", precioMayorUsd: 0, imagen: "img4536.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-190", marca: "Max Glow", nombre: "Ombre Blush Powder Rosa Intenso", ref: "MG-190", descripcion: "Rubor Ombre rosa intenso.", precioMayorUsd: 0, imagen: "img4539.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-191", marca: "Max Glow", nombre: "Stunning Eyes Paleta 9 Colores Malva Nude", ref: "MG-191", descripcion: "Paleta 9 colores malva nude.", precioMayorUsd: 0, imagen: "img4862.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-192", marca: "Max Glow", nombre: "Stunning Eyes Paleta 16 Colores Durazno Terracota", ref: "MG-192", descripcion: "Paleta 16 colores durazno terracota.", precioMayorUsd: 0, imagen: "img4844.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-193", marca: "Max Glow", nombre: "Stunning Eyes Paleta 9 Colores Coral Rosado", ref: "MG-193", descripcion: "Paleta 9 colores coral rosado.", precioMayorUsd: 0, imagen: "img4859.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-192", marca: "Max Glow", nombre: "Stunning Eyes Paleta 16 Colores Durazno", ref: "MG-192", descripcion: "Paleta 16 colores durazno terracota.", precioMayorUsd: 0, imagen: "img4844.jpg", tonos: ["Único"], agotado: false },
+      { id: "mg-193", marca: "Max Glow", nombre: "Stunning Eyes Paleta 9 Colores Coral", ref: "MG-193", descripcion: "Paleta 9 colores coral rosado.", precioMayorUsd: 0, imagen: "img4859.jpg", tonos: ["Único"], agotado: false },
       {
         id: "db-1",
         marca: "Dolce Bella",
@@ -411,7 +327,10 @@
     // ========== RENDER CATÁLOGO ==========
     function renderCatalogo() {
       const grid = document.getElementById('catalogoGrid');
+      const contador = document.getElementById('contadorProductos');
       const visibles = productos.filter(p => filtroMarcaActual === "TODAS" || p.marca === filtroMarcaActual);
+
+      contador.textContent = `${visibles.length} productos`;
 
       grid.innerHTML = visibles.map(p => {
         const agotado = Boolean(p.agotado);
@@ -419,13 +338,13 @@
         const rutaImg = obtenerRutaImagen(p);
 
         return `
-        <div class="producto-card bg-white rounded-2xl overflow-hidden border border-[#EDE8DF] flex flex-col ${agotado ? 'opacity-90' : ''}">
+        <article class="producto-card bg-white rounded-2xl overflow-hidden border border-[#EDE8DF] flex flex-col ${agotado ? 'opacity-90' : ''}">
           <div class="relative aspect-square bg-[#F7F2EA] overflow-hidden">
-            <img src="${rutaImg}" alt="${p.nombre}" class="w-full h-full object-cover ${agotado ? 'agotado-img' : ''}" loading="lazy"
-              onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'w-full h-full flex items-center justify-center text-xs text-neutral-400 px-3 text-center', textContent: 'Sin imagen: ${rutaImg}' }))">
+            <img src="${rutaImg}" alt="${p.nombre}" class="w-full h-full foto-nitida ${agotado ? 'agotado-img' : ''}" loading="lazy"
+              onerror="this.closest('article').remove()">
             ${agotado
-              ? `<span class="absolute top-3 left-3 badge-agotado text-[10px] font-semibold px-2 py-1 rounded-full">AGOTADO</span>`
-              : `<span class="absolute top-3 left-3 badge text-[10px] font-semibold px-2 py-1 rounded-full">${p.marca}</span>`
+              ? `<span class="absolute top-3 left-3 badge-agotado text-[10px] font-semibold px-2.5 py-1 rounded-full">AGOTADO</span>`
+              : `<span class="absolute top-3 left-3 badge text-[10px] font-semibold px-2.5 py-1 rounded-full">${p.marca}</span>`
             }
           </div>
           <div class="p-4 flex flex-col flex-1">
@@ -442,7 +361,7 @@
                 `).join('')}
               </div>
             </div>
-            <div class="flex items-center justify-between mt-auto">
+            <div class="flex items-center justify-between mt-auto pt-2 border-t border-[#F7F2EA]">
               <span class="serif text-lg font-semibold">$${precioPublico}</span>
               ${agotado
                 ? `<button type="button" class="text-xs px-4 py-2 rounded-full font-medium bg-neutral-200 text-neutral-500 cursor-not-allowed" disabled>Agotado</button>`
@@ -450,7 +369,7 @@
               }
             </div>
           </div>
-        </div>
+        </article>
       `;
       }).join('');
 
