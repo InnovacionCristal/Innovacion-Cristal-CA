@@ -85,19 +85,24 @@
       <span id="contadorProductos" class="text-xs text-neutral-500"></span>
     </div>
 
-    <!-- BUSCADOR Y CATEGORÍAS -->
+    <!-- BARRA DE BÚSQUEDA Y FILTRO POR CATEGORÍA -->
     <div class="bg-white border border-[#EDE8DF] rounded-2xl p-4 mb-6 space-y-3">
       <div class="flex flex-col sm:flex-row gap-3">
         <div class="relative flex-1">
           <input
             id="buscadorInput"
             type="search"
-            placeholder="Buscar labial, brocha, rubor, base, cejas, delineador..."
+            placeholder="Buscar labial, brocha, rubor, base, cejas, kit..."
             class="w-full rounded-xl border border-[#EDE8DF] bg-[#FDFBF7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#1C1C1C]"
           >
         </div>
+        <select
+          id="categoriaSelect"
+          aria-label="Filtrar por categoría"
+          class="rounded-xl border border-[#EDE8DF] bg-[#FDFBF7] px-4 py-2.5 text-sm text-neutral-700 focus:outline-none focus:border-[#1C1C1C]"
+        ></select>
         <button id="limpiarFiltrosBtn" type="button" class="px-4 py-2.5 rounded-xl border border-[#EDE8DF] text-xs font-medium text-neutral-700 hover:bg-[#F7F2EA]">
-          Limpiar filtros
+          Limpiar
         </button>
       </div>
       <div id="categoriaChips" class="flex flex-wrap gap-2"></div>
@@ -181,13 +186,11 @@
       "Rostro y Bases",
       "Rubor y Contorno",
       "Cejas",
-      "Ojos y Delineadores",
       "Brochas y Accesorios",
       "Skincare y Limpieza",
       "Kits"
     ];
 
-    // Productos curados: se excluyeron recortes con zoom/borrosos y duplicados visuales
     const productos = [
       { id: "mg-003", marca: "Max Glow", categoria: "Kits", nombre: "Bling Bling Caja", ref: "MG-003", descripcion: "Presentación en caja Bling Bling.", precioMayorUsd: 0, imagen: "img130.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-005", marca: "Max Glow", categoria: "Brochas y Accesorios", nombre: "Instant Makeup Brush Cleaner Caja", ref: "MG-005", descripcion: "Limpiador instantáneo de brochas en caja.", precioMayorUsd: 0, imagen: "img132.jpg", tonos: ["Único"], agotado: false },
@@ -212,29 +215,11 @@
       { id: "mg-087", marca: "Max Glow", categoria: "Labiales y Gloss", nombre: "Classic Lips Tonos Set 6", ref: "MG-087", descripcion: "Set 6 tonos Classic Lips.", precioMayorUsd: 0, imagen: "img3100.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-088", marca: "Max Glow", categoria: "Rubor y Contorno", nombre: "Cheek It Blush Powder Caja y Envase", ref: "MG-088", descripcion: "Rubor compacto caja y envase.", precioMayorUsd: 0, imagen: "img3103.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-089", marca: "Max Glow", categoria: "Rostro y Bases", nombre: "Matte Compact Powder Polvo", ref: "MG-089", descripcion: "Polvo compacto mate.", precioMayorUsd: 0, imagen: "img3139.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-106", marca: "Max Glow", categoria: "Ojos y Delineadores", nombre: "Well Defined Liquid Eyeliner Caja", ref: "MG-106", descripcion: "Delineador líquido en caja.", precioMayorUsd: 0, imagen: "img3255.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-108", marca: "Max Glow", categoria: "Ojos y Delineadores", nombre: "Real Volume Mascara Cerrada", ref: "MG-108", descripcion: "Máscara de pestañas cerrada.", precioMayorUsd: 0, imagen: "img3261.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-112", marca: "Max Glow", categoria: "Kits", nombre: "Set Lip Gloss Blush Cream Corazón", ref: "MG-112", descripcion: "Set lip gloss y rubor corazón.", precioMayorUsd: 0, imagen: "img3304.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-113", marca: "Max Glow", categoria: "Skincare y Limpieza", nombre: "Parches Hydrogel Ojos", ref: "MG-113", descripcion: "Parches de hidrogel para ojos.", precioMayorUsd: 0, imagen: "img3307.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-115", marca: "Max Glow", categoria: "Rostro y Bases", nombre: "About Setting Spray Caja", ref: "MG-115", descripcion: "Spray fijador en caja.", precioMayorUsd: 0, imagen: "img3391.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-122", marca: "Max Glow", categoria: "Labiales y Gloss", nombre: "Drops Tint Goteros Set 6", ref: "MG-122", descripcion: "Set 6 goteros Drops Tint.", precioMayorUsd: 0, imagen: "img3458.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-125", marca: "Max Glow", categoria: "Labiales y Gloss", nombre: "Water Glow Tonos Set 5", ref: "MG-125", descripcion: "Set 5 tonos Water Glow.", precioMayorUsd: 0, imagen: "img3517.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-152", marca: "Max Glow", categoria: "Skincare y Limpieza", nombre: "Toallitas Desmaquillantes", ref: "MG-152", descripcion: "Toallitas desmaquillantes.", precioMayorUsd: 0, imagen: "img3670.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-153", marca: "Max Glow", categoria: "Skincare y Limpieza", nombre: "Agua Micelar 200ml", ref: "MG-153", descripcion: "Agua micelar 200 ml.", precioMayorUsd: 0, imagen: "img3695.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-160", marca: "Max Glow", categoria: "Ojos y Delineadores", nombre: "Long Effect Mascara Caja y Envase", ref: "MG-160", descripcion: "Máscara caja y envase.", precioMayorUsd: 0, imagen: "img3760.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-165", marca: "Max Glow", categoria: "Ojos y Delineadores", nombre: "Drama Lash Mascara Caja y Envase", ref: "MG-165", descripcion: "Drama Lash caja y envase.", precioMayorUsd: 0, imagen: "img3775.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-167", marca: "Max Glow", categoria: "Cejas", nombre: "Brow Style Gel Completo", ref: "MG-167", descripcion: "Brow Style Gel caja, envase y cepillo.", precioMayorUsd: 0, imagen: "img3797.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-169", marca: "Max Glow", categoria: "Cejas", nombre: "Design Brow Paleta 4 Tonos", ref: "MG-169", descripcion: "Paleta de cejas 4 tonos.", precioMayorUsd: 0, imagen: "img3803.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-171", marca: "Max Glow", categoria: "Brochas y Accesorios", nombre: "Brocha Doble Contour y Powder", ref: "MG-171", descripcion: "Brocha doble contorno y polvo.", precioMayorUsd: 0, imagen: "img3987.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-176", marca: "Max Glow", categoria: "Skincare y Limpieza", nombre: "Oil Control Paper Té Verde", ref: "MG-176", descripcion: "Papel matificante de té verde.", precioMayorUsd: 0, imagen: "img3851.jpg", tonos: ["Único"], agotado: false },
       { id: "mg-178", marca: "Max Glow", categoria: "Brochas y Accesorios", nombre: "Set Brochas Rosa 6 Piezas", ref: "MG-178", descripcion: "Set 6 brochas rosa.", precioMayorUsd: 0, imagen: "img3921.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-179", marca: "Max Glow", categoria: "Brochas y Accesorios", nombre: "Brocha Doble Cejas y Spoolie", ref: "MG-179", descripcion: "Brocha doble cejas y spoolie.", precioMayorUsd: 0, imagen: "img3939.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-180", marca: "Max Glow", categoria: "Brochas y Accesorios", nombre: "Brocha Plana Base", ref: "MG-180", descripcion: "Brocha plana para base.", precioMayorUsd: 0, imagen: "img3975.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-181", marca: "Max Glow", categoria: "Ojos y Delineadores", nombre: "Stunning Eyes Paleta 16 Colores", ref: "MG-181", descripcion: "Paleta 16 colores.", precioMayorUsd: 0, imagen: "img4841.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-182", marca: "Max Glow", categoria: "Brochas y Accesorios", nombre: "Brocha Doble Angled Fan y Blending", ref: "MG-182", descripcion: "Brocha doble abanico y difuminar.", precioMayorUsd: 0, imagen: "img4023.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-191", marca: "Max Glow", categoria: "Ojos y Delineadores", nombre: "Stunning Eyes Paleta 9 Colores Malva Nude", ref: "MG-191", descripcion: "Paleta 9 colores malva nude.", precioMayorUsd: 0, imagen: "img4862.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-192", marca: "Max Glow", categoria: "Ojos y Delineadores", nombre: "Stunning Eyes Paleta 16 Colores Durazno", ref: "MG-192", descripcion: "Paleta 16 colores durazno terracota.", precioMayorUsd: 0, imagen: "img4844.jpg", tonos: ["Único"], agotado: false },
-      { id: "mg-193", marca: "Max Glow", categoria: "Ojos y Delineadores", nombre: "Stunning Eyes Paleta 9 Colores Coral", ref: "MG-193", descripcion: "Paleta 9 colores coral rosado.", precioMayorUsd: 0, imagen: "img4859.jpg", tonos: ["Único"], agotado: false },
       {
         id: "db-1",
         marca: "Dolce Bella",
@@ -262,18 +247,9 @@
     ];
 
     const faqs = [
-      {
-        pregunta: "¿Cómo sé si el tono me queda bien?",
-        respuesta: "Escríbenos por WhatsApp con una foto con luz natural y te ayudamos a elegir según tu subtono de piel."
-      },
-      {
-        pregunta: "¿Cómo protegen el maquillaje en los envíos?",
-        respuesta: "Empacamos cada producto con burbuja y caja rígida. Los labiales y gloss van sellados y envueltos individualmente."
-      },
-      {
-        pregunta: "¿Los productos son originales y nuevos?",
-        respuesta: "Sí, 100% originales y nuevos. Cada producto se revisa antes de empacar."
-      }
+      { pregunta: "¿Cómo sé si el tono me queda bien?", respuesta: "Escríbenos por WhatsApp con una foto con luz natural y te ayudamos a elegir según tu subtono de piel." },
+      { pregunta: "¿Cómo protegen el maquillaje en los envíos?", respuesta: "Empacamos cada producto con burbuja y caja rígida. Los labiales y gloss van sellados y envueltos individualmente." },
+      { pregunta: "¿Los productos son originales y nuevos?", respuesta: "Sí, 100% originales y nuevos. Cada producto se revisa antes de empacar." }
     ];
 
     let filtroMarcaActual = "TODAS";
@@ -295,7 +271,12 @@
       return carpeta ? `${carpeta}/${producto.imagen}` : producto.imagen;
     }
 
-    function renderCategorias() {
+    function sincronizarControlesCategoria() {
+      const select = document.getElementById("categoriaSelect");
+      select.innerHTML = CATEGORIAS.map(cat =>
+        `<option value="${cat}" ${cat === filtroCategoriaActual ? "selected" : ""}>${cat === "Todas" ? "Todas las categorías" : cat}</option>`
+      ).join("");
+
       const chips = document.getElementById("categoriaChips");
       chips.innerHTML = CATEGORIAS.map(cat => {
         const activa = cat === filtroCategoriaActual;
@@ -315,7 +296,7 @@
       chips.querySelectorAll(".chip-cat").forEach(btn => {
         btn.addEventListener("click", () => {
           filtroCategoriaActual = btn.dataset.categoria;
-          renderCategorias();
+          sincizarControlesCategoria();
           renderCatalogo();
         });
       });
@@ -400,6 +381,12 @@
       renderCatalogo();
     });
 
+    document.getElementById("categoriaSelect").addEventListener("change", (e) => {
+      filtroCategoriaActual = e.target.value;
+      sincronizarControlesCategoria();
+      renderCatalogo();
+    });
+
     document.getElementById("limpiarFiltrosBtn").addEventListener("click", () => {
       filtroMarcaActual = "TODAS";
       filtroCategoriaActual = "Todas";
@@ -409,7 +396,7 @@
         const activo = b.dataset.marca === "TODAS";
         b.className = `filtro-marca text-xs px-3 py-1.5 rounded-full ${activo ? "bg-[#1C1C1C] text-white" : "bg-[#F7F2EA] text-neutral-700 hover:bg-[#EDE8DF]"}`;
       });
-      renderCategorias();
+      sincronizarControlesCategoria();
       renderCatalogo();
     });
 
@@ -521,7 +508,7 @@
       icon.textContent = content.classList.toggle("open") ? "−" : "+";
     }
 
-    renderCategorias();
+    sincronizarControlesCategoria();
     renderCatalogo();
     actualizarCarrito();
     renderFAQ();
